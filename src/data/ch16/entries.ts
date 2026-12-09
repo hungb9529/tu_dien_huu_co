@@ -3,6 +3,7 @@ import { mechCyanohydrin, mechGrignard, mechNaBH4 } from "./mech-a";
 import { mechAcetal, mechEnamine, mechImine } from "./mech-b";
 import { mechBaeyerVilliger, mechDIBAL, mechWittig, mechWolffKishner } from "./mech-c";
 import * as S from "./schemes";
+import { CONTENT } from "./content";
 
 export interface EntrySeed {
   slug: string;
@@ -31,10 +32,10 @@ export const chapter16 = {
     "Nhóm carbonyl C=O phân cực: carbon mang điện tích dương riêng phần (δ+) nên là trung tâm electrophile, oxygen mang δ− và có hai cặp electron tự do nên là trung tâm base/nucleophile. Phản ứng đặc trưng nhất của aldehyde và ketone là **cộng nucleophile vào liên kết C=O**. Chương này hệ thống: cách gọi tên, tính chất vật lí, điều chế, các phản ứng cộng với nucleophile H, C, O, N, S, phản ứng Wittig, oxi hoá và cách nhận biết.",
 };
 
-export const entries16: EntrySeed[] = [
+const BASE: EntrySeed[] = [
   {
     slug: "cau-truc-danh-phap-tinh-chat",
-    title: "Cấu trúc, danh pháp và tính chất vật lí",
+    title: "Cấu trúc và tính chất vật lí",
     titleEn: "Structure, nomenclature and physical properties",
     category: "Đại cương",
     summary: "Aldehyde RCHO có nhóm C=O ở đầu mạch; ketone RCOR′ có C=O nối với hai carbon. C=O phân cực nên nhiệt độ sôi cao hơn hydrocarbon, nhưng thấp hơn alcohol cùng phân tử khối.",
@@ -65,6 +66,19 @@ export const entries16: EntrySeed[] = [
     ],
     references: "Solomons 11e §16.1–16.3, 16.6B; Klein 4e §19.1–19.2, 19.4; Smith 3e §21.1–21.3",
     keywords: "danh pháp, nomenclature, nhiệt độ sôi, phân cực, carbonyl, aldehyde, ketone",
+  },
+  {
+    slug: "danh-phap",
+    title: "Danh pháp aldehyde và ketone",
+    titleEn: "Nomenclature of aldehydes and ketones",
+    category: "Đại cương",
+    summary: "",
+    reagents: [],
+    body: "",
+    mechanisms: [],
+    examples: [],
+    references: "Solomons 11e §16.2; Klein 4e §19.2; Smith 3e §21.2; IUPAC 2013 (P-64, P-66.6)",
+    keywords: "danh pháp, nomenclature, IUPAC, -al, -one, carbaldehyde, oxo, formyl",
   },
   {
     slug: "dieu-che-aldehyde",
@@ -517,3 +531,10 @@ Nhóm có khả năng chuyển vị lớn hơn sẽ nằm ở phía O của este
     keywords: "phổ IR, NMR, nhận diện, carbonyl, 1H NMR, 13C NMR",
   },
 ];
+
+/** Nội dung hiển thị lấy từ content.ts (có hình); bỏ phần ví dụ */
+export const entries16: EntrySeed[] = BASE.map((e) => {
+  const c = CONTENT[e.slug];
+  if (!c) throw new Error("Thiếu nội dung cho mục " + e.slug);
+  return { ...e, ...c, examples: [] };
+});

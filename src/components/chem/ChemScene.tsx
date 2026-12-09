@@ -126,7 +126,7 @@ function Charge({ a }: { a: Atom }) {
     );
   }
   return (
-    <text x={cx} y={cy + 4} fontSize={11} textAnchor="middle" fill="#6b7280" fontStyle="italic">
+    <text x={cx} y={cy + 4.5} fontSize={13} textAnchor="middle" fill={a.charge.includes("+") ? "#1d4fa3" : "#c0262d"} fontStyle="italic">
       {a.charge.replace("-", "−")}
     </text>
   );
@@ -196,7 +196,7 @@ function RxnView({ r }: { r: RxnArrow }) {
   const lbl = (txt: string | undefined, off: number) =>
     txt
       ? txt.split("\n").map((ln, i, arr) => (
-          <text key={off + i} x={mx} y={off < 0 ? my - 8 - (arr.length - 1 - i) * 15 : my + 18 + i * 15} fontSize={12.5}
+          <text key={off + i} x={mx} y={off < 0 ? my - 8 - (arr.length - 1 - i) * 15 : my + 18 + i * 15} fontSize={13.5}
             textAnchor="middle" fill="#0f6b6b" fontFamily="var(--font-chem)">
             <RichText t={ln} />
           </text>
@@ -211,6 +211,27 @@ function RxnView({ r }: { r: RxnArrow }) {
         <line x1={r.x1 + px * o} y1={r.y1 + py * o} x2={r.x2 + px * o} y2={r.y2 + py * o} />
         <polyline points={`${r.x1 + ux * 8 + px * 8},${r.y1 + uy * 8 + py * 8} ${r.x1 + px * o},${r.y1 + py * o}`} />
         <g stroke="none">{lbl(r.above, -1)}{lbl(r.below, 100)}</g>
+      </g>
+    );
+  }
+  const head = (x: number, y: number, sx: number, sy: number) =>
+    `M${x},${y} L${x - sx * 9 + px * 3.6},${y - sy * 9 + py * 3.6} L${x - sx * 7},${y - sy * 7} L${x - sx * 9 - px * 3.6},${y - sy * 9 - py * 3.6} Z`;
+  if (r.kind === "retro") {
+    const o = 3.2;
+    return (
+      <g stroke={c} strokeWidth={1.3} fill="none" strokeLinecap="round">
+        <line x1={r.x1} y1={r.y1 - o} x2={r.x2 - 4} y2={r.y2 - o} />
+        <line x1={r.x1} y1={r.y1 + o} x2={r.x2 - 4} y2={r.y2 + o} />
+        <polyline points={`${r.x2 - 10},${r.y2 - 9} ${r.x2},${r.y2} ${r.x2 - 10},${r.y2 + 9}`} />
+      </g>
+    );
+  }
+  if (r.kind === "res") {
+    return (
+      <g>
+        <line x1={r.x1 + ux * 6} y1={r.y1 + uy * 6} x2={r.x2 - ux * 6} y2={r.y2 - uy * 6} stroke={c} strokeWidth={1.3} />
+        <path d={head(r.x2, r.y2, ux, uy)} fill={c} />
+        <path d={head(r.x1, r.y1, -ux, -uy)} fill={c} />
       </g>
     );
   }
@@ -242,11 +263,15 @@ export function SceneLayers({ scene, highlight }: { scene: Scene; highlight?: st
   );
 }
 
-export default function ChemScene({ scene, className, children, highlight }: {
+export default function ChemScene({ scene, className, children, highlight, scale }: {
   scene: Scene; className?: string; children?: React.ReactNode; highlight?: string[];
+  /** cố định tỉ lệ (px trên đơn vị toạ độ) để các hình cùng cỡ */
+  scale?: number;
 }) {
+  const vb = fitBox(scene);
+  const style = scale ? { width: vb[2] * scale, maxWidth: "100%", height: "auto" } : { width: "100%", height: "auto", maxWidth: vb[2] * 1.5 };
   return (
-    <svg viewBox={fitBox(scene).join(" ")} className={className} role="img" style={{ width: "100%", height: "auto", maxWidth: fitBox(scene)[2] * 1.5 }}>
+    <svg viewBox={vb.join(" ")} className={className} role="img" style={style}>
       <SceneLayers scene={scene} highlight={highlight} />
       {children}
     </svg>

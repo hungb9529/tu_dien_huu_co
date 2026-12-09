@@ -49,7 +49,7 @@ export interface RxnArrow {
   y1: number;
   x2: number;
   y2: number;
-  kind?: "fwd" | "eq";
+  kind?: "fwd" | "eq" | "res" | "retro";
   above?: string;
   below?: string;
 }

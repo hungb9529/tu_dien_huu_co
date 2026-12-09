@@ -2,9 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEntry } from "@/lib/queries";
 import { prisma } from "@/lib/db";
-import Markdown from "@/components/Markdown";
+import Markdown, { splitSections } from "@/components/Markdown";
 import { Rich } from "@/components/Rich";
-import ChemScene from "@/components/chem/ChemScene";
 import MechanismPlayer from "@/components/chem/MechanismPlayer";
 import MiniQuiz from "@/components/MiniQuiz";
 import Tabs, { type Tab } from "@/components/Tabs";
@@ -27,19 +26,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const prev = siblings[idx - 1];
   const next = siblings[idx + 1];
 
-  const tabs: Tab[] = [
-    {
-      id: "tong-quan",
-      label: "Tổng quan",
-      content: (
-        <>
-          <div className="summary-box"><Rich t={e.summary} /></div>
-          {e.scheme && <div className="card scheme"><ChemScene scene={e.scheme} /></div>}
-        </>
-      ),
-    },
-    { id: "li-thuyet", label: "Lí thuyết", content: <div className="card"><Markdown>{e.body}</Markdown></div> },
-  ];
+  // Không có tab "Tổng quan": câu tóm tắt và phản ứng tổng quát đặt ở đầu phần lí thuyết thứ nhất
+  const tabs: Tab[] = splitSections(e.body).map((sec, i) => ({
+    id: `phan-${i + 1}`,
+    label: sec.title,
+    content: (
+      <div className="card">
+        {i === 0 && e.summary && <div className="lead-fig"><Markdown>{e.summary}</Markdown></div>}
+        <Markdown>{sec.body}</Markdown>
+      </div>
+    ),
+  }));
+
   if (e.reagents.length)
     tabs.push({
       id: "tac-nhan",
@@ -60,8 +58,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   e.mechanisms.forEach((m, i) =>
     tabs.push({ id: `co-che-${i + 1}`, label: e.mechanisms.length > 1 ? `Cơ chế ${i + 1}` : "Cơ chế", content: <div className="card mech-card"><MechanismPlayer mech={m} /></div> }),
   );
-  if (e.examples.length)
-    tabs.push({ id: "vi-du", label: "Ví dụ", content: <div className="card"><ul className="examples">{e.examples.map((x, i) => <li key={i}><Rich t={x} /></li>)}</ul></div> });
   if (qs.length)
     tabs.push({
       id: "cau-hoi",

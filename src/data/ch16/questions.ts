@@ -11,7 +11,7 @@ export interface QuestionSeed {
 export const questions16: QuestionSeed[] = [
   // ---------- NHẬN BIẾT (8) ----------
   {
-    level: "NHAN_BIET", entry: "cau-truc-danh-phap-tinh-chat",
+    level: "NHAN_BIET", entry: "danh-phap",
     stem: "Tên IUPAC của CH_3CH_2COCH_3 là",
     options: ["butanal", "butan-2-ol", "butanone", "propanone"],
     answer: 2,

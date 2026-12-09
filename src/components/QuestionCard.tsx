@@ -23,14 +23,20 @@ export default function QuestionCard({ q, index, chosen, onChoose, reveal }: {
           if (reveal && chosen === i && i !== q.answer) cls += " wrong";
           return (
             <button key={i} className={cls} onClick={() => !reveal && onChoose(i)} disabled={reveal}>
-              <span className="opt-letter">{"ABCD"[i]}</span><span><Rich t={o} /></span>
+              <span className="opt-letter">{"ABCD"[i]}</span><span className="opt-text"><Rich t={o} /></span>
+              {reveal && i === q.answer && <span className="mark ok" aria-label="đúng">✓</span>}
+              {reveal && chosen === i && i !== q.answer && <span className="mark bad" aria-label="sai">✗</span>}
             </button>
           );
         })}
       </div>
-      {reveal && (
+      {reveal && chosen === q.answer && (
+        <div className="q-good"><span className="smile" aria-hidden>😊</span> Chính xác!</div>
+      )}
+      {reveal && chosen !== q.answer && (
         <div className="q-expl">
-          <b>{chosen === q.answer ? "Chính xác." : chosen === null ? `Chưa trả lời. Đáp án: ${"ABCD"[q.answer]}.` : `Chưa đúng. Đáp án: ${"ABCD"[q.answer]}.`}</b> <Rich t={q.explanation} />
+          <div className="q-bad-head"><span className="mark bad">✗</span> {chosen === null ? "Chưa trả lời." : "Chưa đúng."} Đáp án đúng: <b>{"ABCD"[q.answer]}</b></div>
+          <Rich t={q.explanation} />
         </div>
       )}
     </div>

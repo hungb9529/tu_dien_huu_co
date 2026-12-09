@@ -45,13 +45,13 @@ export default function QuizRunner({ chapterId, questions, loggedIn }: { chapter
       )}
       <div className="q-dots">
         {questions.map((q, i) => {
-          const st = done ? (ans[q.id] === q.answer ? " ok" : " bad") : ans[q.id] !== undefined ? " done" : "";
+          const st = ans[q.id] !== undefined ? (ans[q.id] === q.answer ? " ok" : " bad") : done ? " bad" : "";
           return <button key={q.id} className={"q-dot" + st + (i === cur ? " on" : "")} onClick={() => setCur(i)}>{i + 1}</button>;
         })}
       </div>
       {(() => {
         const q = questions[cur];
-        return <QuestionCard key={q.id} q={q} index={cur} chosen={ans[q.id] ?? null} reveal={done} onChoose={(c) => setAns({ ...ans, [q.id]: c })} />;
+        return <QuestionCard key={q.id} q={q} index={cur} chosen={ans[q.id] ?? null} reveal={done || ans[q.id] !== undefined} onChoose={(c) => setAns({ ...ans, [q.id]: c })} />;
       })()}
       <div className="q-nav">
         <button className="btn btn-ghost" disabled={cur === 0} onClick={() => setCur(cur - 1)}>← Câu trước</button>
