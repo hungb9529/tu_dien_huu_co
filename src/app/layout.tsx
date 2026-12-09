@@ -8,7 +8,7 @@ const font = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", 
 
 export const metadata: Metadata = {
   title: { default: "Hóa học hữu cơ", template: "%s · Hóa học hữu cơ" },
-  description: "Phản ứng, cơ chế và tác nhân Hoá Hữu cơ cho sinh viên sư phạm KHTN và học sinh chuyên Hoá. ",
+  description: "Phản ứng, cơ chế và tác nhân Hóa học hữu cơ cho sinh viên sư phạm KHTN và học sinh chuyên Hoá.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
