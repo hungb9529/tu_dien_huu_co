@@ -4,7 +4,14 @@ import GoogleProvider from "next-auth/providers/google";
 import FacebookProvider from "next-auth/providers/facebook";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
+import { createHash } from "crypto";
 import { prisma } from "./db";
+
+// Nếu chưa đặt NEXTAUTH_SECRET, suy ra khoá bí mật từ chuỗi kết nối CSDL (chỉ có trên máy chủ)
+const secret =
+  process.env.NEXTAUTH_SECRET ??
+  (process.env.DATABASE_URL ? createHash("sha256").update("nextauth:" + process.env.DATABASE_URL).digest("hex") : undefined);
+if (!process.env.NEXTAUTH_SECRET && secret) process.env.NEXTAUTH_SECRET = secret;
 
 const adminEmails = (process.env.ADMIN_EMAILS ?? "")
   .split(",")
@@ -38,6 +45,7 @@ if (devLoginEnabled)
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
+  secret,
   providers,
   session: { strategy: "jwt" },
   pages: { signIn: "/dang-nhap" },

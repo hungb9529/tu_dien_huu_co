@@ -25,7 +25,7 @@ npm run dev
 ## Triển khai miễn phí (Vercel + Neon)
 1. Trong project Vercel: Storage → Create Database → Neon. Vercel tự thêm `DATABASE_URL` (pooled) và `DATABASE_URL_UNPOOLED` (direct) mà Prisma dùng.
 2. Trên [Vercel](https://vercel.com/new) chọn *Import* repository này.
-3. Thêm biến môi trường như `.env.example` (không bật `DEV_LOGIN`).
+3. Thêm biến môi trường như `.env.example` (không bật `DEV_LOGIN`). Nếu không đặt `NEXTAUTH_SECRET`, web tự suy ra khoá bí mật từ `DATABASE_URL`; nên đặt riêng khi có thể.
 4. Deploy. Lệnh build tự chạy `prisma migrate deploy` và nạp nội dung chương 1 nếu CSDL còn trống (không ghi đè nội dung đã sửa trong trang quản trị).
 
 ### Tạo khoá đăng nhập Google
