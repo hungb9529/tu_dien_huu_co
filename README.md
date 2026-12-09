@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Từ điển Hoá Hữu cơ (Hữu cơ 2)
 
-## Getting Started
+Website giáo dục về phản ứng, cơ chế và tác nhân Hoá Hữu cơ cho sinh viên sư phạm KHTN và học sinh chuyên Hoá. Trình tự chương theo Solomons 11e (Hữu cơ 2 bắt đầu từ chương 16), đối chiếu Klein 4e, Smith 3e, Clayden 2e.
 
-First, run the development server:
+## Tính năng
+- Trang chủ kiểu từ điển: ô tìm kiếm lớn, thẻ phần/chương, mục từ nổi bật.
+- Mỗi phản ứng là một **mục từ**: tóm tắt, sơ đồ tổng quát, bảng tác nhân và đặc điểm, lí thuyết, ví dụ, tài liệu tham khảo.
+- **Cơ chế động**: mũi tên cong mảnh vẽ bằng SVG, mỗi lần nhấp hiện một mũi tên kèm chú thích "mũi tên làm gì" và "electron/tác nhân đến từ đâu". Phím ← → để lùi/tiến.
+- Trắc nghiệm củng cố theo 4 mức độ (nhận biết, thông hiểu, vận dụng, vận dụng cao), có lời giải, lưu lịch sử khi đăng nhập.
+- Đăng nhập Google và Facebook (NextAuth).
+- Trang quản trị `/quan-tri`: sửa chương, mục, cơ chế (JSON có xem trước trực tiếp), câu hỏi, phân quyền người dùng.
 
+## Công nghệ
+Next.js 15 (App Router) · Prisma 6 + PostgreSQL · NextAuth 4 · Tailwind 4 (CSS tự viết).
+
+## Chạy trên máy
 ```bash
+npm install
+cp .env.example .env        # điền DATABASE_URL, đặt DEV_LOGIN="1" để đăng nhập thử
+npx prisma migrate deploy
+npm run db:seed             # nạp nội dung chương 1
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Triển khai miễn phí (Vercel + Neon)
+1. Tạo cơ sở dữ liệu Postgres miễn phí trên [Neon](https://neon.tech) (hoặc Vercel → Storage → Postgres). Lấy chuỗi kết nối *pooled* cho `DATABASE_URL` và *direct* cho `DIRECT_URL`.
+2. Trên [Vercel](https://vercel.com/new) chọn *Import* repository này.
+3. Thêm biến môi trường như `.env.example` (không bật `DEV_LOGIN`).
+4. Deploy. Lệnh build tự chạy `prisma migrate deploy`.
+5. Nạp nội dung lần đầu từ máy: đặt `DATABASE_URL` trỏ tới Neon rồi chạy `npm run db:seed`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Tạo khoá đăng nhập Google
+1. Vào Google Cloud Console → APIs & Services → Credentials → *Create credentials* → *OAuth client ID* → loại *Web application*.
+2. *Authorized redirect URI*: `https://<ten-mien>/api/auth/callback/google`.
+3. Chép Client ID/Secret vào `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Tạo khoá đăng nhập Facebook
+1. Vào Meta for Developers → *Create App* → chọn *Authenticate and request data from users with Facebook Login*.
+2. Facebook Login → Settings → *Valid OAuth Redirect URIs*: `https://<ten-mien>/api/auth/callback/facebook`.
+3. App settings → Basic: chép App ID/App Secret vào `FACEBOOK_CLIENT_ID`, `FACEBOOK_CLIENT_SECRET`. Chuyển app sang chế độ *Live* để người khác đăng nhập được.
 
-## Learn More
+## Cấu trúc nội dung
+- `src/data/ch16/` – nội dung gốc chương 1 (mục, cơ chế, câu hỏi), dùng để nạp CSDL.
+- `src/components/chem/` – bộ vẽ công thức (`ChemScene`) và trình chiếu cơ chế (`MechanismPlayer`).
+- `scripts/gemini-review.mjs` – rà soát nội dung bằng Gemini (cần `GEMINI_API_KEY` trong biến môi trường, không lưu vào repo).
+- `scripts/preview.tsx` – xuất ảnh xem trước các bước cơ chế.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Quy ước cú pháp trong nội dung
+`H_2O` → H₂O, `H_3O^+` → H₃O⁺, `^{2+}` → nhóm chỉ số trên, `**đậm**`, `*nghiêng*`.

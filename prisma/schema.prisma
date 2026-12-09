@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Level {
+  NHAN_BIET
+  THONG_HIEU
+  VAN_DUNG
+  VAN_DUNG_CAO
+}
+
+model User {
+  id            String        @id @default(cuid())
+  name          String?
+  email         String?       @unique
+  emailVerified DateTime?
+  image         String?
+  role          Role          @default(USER)
+  createdAt     DateTime      @default(now())
+  accounts      Account[]
+  sessions      Session[]
+  attempts      QuizAttempt[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+/// Hữu cơ 1 hoặc Hữu cơ 2
+model Chapter {
+  id        String     @id @default(cuid())
+  slug      String     @unique
+  part      Int        @default(2)
+  order     Int
+  title     String
+  subtitle  String?
+  sourceRef String?
+  intro     String     @db.Text
+  color     String     @default("#1f3a68")
+  published Boolean    @default(true)
+  entries   Entry[]
+  questions Question[]
+  attempts  QuizAttempt[]
+  updatedAt DateTime   @updatedAt
+}
+
+/// Một "mục từ" = một phản ứng / một nhóm phản ứng
+model Entry {
+  id         String     @id @default(cuid())
+  slug       String     @unique
+  chapterId  String
+  chapter    Chapter    @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  order      Int
+  title      String
+  titleEn    String?
+  category   String
+  summary    String     @db.Text
+  /// Sơ đồ phản ứng tổng quát (scene JSON)
+  scheme     Json?
+  /// Danh sách tác nhân [{name, formula, role, notes}]
+  reagents   Json
+  /// Nội dung lý thuyết (markdown)
+  body       String     @db.Text
+  /// Danh sách cơ chế [{title, steps:[{title, scene, arrows}], final}]
+  mechanisms Json       @default("[]")
+  /// Ví dụ [{text}]
+  examples   Json
+  references String?    @db.Text
+  keywords   String?
+  published  Boolean    @default(true)
+  questions  Question[]
+  updatedAt  DateTime   @updatedAt
+}
+
+model Question {
+  id          String   @id @default(cuid())
+  chapterId   String
+  chapter     Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  entryId     String?
+  entry       Entry?   @relation(fields: [entryId], references: [id], onDelete: SetNull)
+  order       Int
+  level       Level
+  stem        String   @db.Text
+  options     Json
+  answer      Int
+  explanation String   @db.Text
+  published   Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+}
+
+model QuizAttempt {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapterId String
+  chapter   Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  score     Int
+  total     Int
+  answers   Json
+  createdAt DateTime @default(now())
+}
