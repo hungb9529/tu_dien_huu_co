@@ -11,7 +11,7 @@ export function atomMap(scene: Scene) {
 
 export function bondMap(scene: Scene) {
   const m = new Map<string, Bond>();
-  scene.bonds.forEach((b, i) => m.set(b.id ?? `${b.a}-${b.b}`, b));
+  scene.bonds.forEach((b) => m.set(b.id ?? `${b.a}-${b.b}`, b));
   scene.bonds.forEach((b) => {
     if (!m.has(`${b.b}-${b.a}`)) m.set(`${b.b}-${b.a}`, b);
   });

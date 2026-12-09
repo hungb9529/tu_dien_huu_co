@@ -1,5 +1,5 @@
 import type { Mechanism } from "@/lib/chem/types";
-import { at, bd, carbonyl, NEW, rx, scene, tetra, tx } from "@/lib/chem/build";
+import { at, bd, carbonyl, NEW, scene, tetra, tx } from "@/lib/chem/build";
 
 /* ---------- Phân tử nhỏ dùng lại ---------- */
 // EtO–H nằm ngang: H ở (x,y), O ở (x+34,y), Et chếch lên phải

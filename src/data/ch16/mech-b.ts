@@ -1,5 +1,5 @@
 import type { Mechanism } from "@/lib/chem/types";
-import { at, bd, carbonyl, NEW, scene, shift, tetra, tx } from "@/lib/chem/build";
+import { at, bd, carbonyl, scene, shift, tetra, tx } from "@/lib/chem/build";
 import { hydronium, water } from "./mech-a";
 
 const G = "#64748b";

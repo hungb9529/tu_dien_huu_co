@@ -26,8 +26,7 @@ npm run dev
 1. Tạo cơ sở dữ liệu Postgres miễn phí trên [Neon](https://neon.tech) (hoặc Vercel → Storage → Postgres). Lấy chuỗi kết nối *pooled* cho `DATABASE_URL` và *direct* cho `DIRECT_URL`.
 2. Trên [Vercel](https://vercel.com/new) chọn *Import* repository này.
 3. Thêm biến môi trường như `.env.example` (không bật `DEV_LOGIN`).
-4. Deploy. Lệnh build tự chạy `prisma migrate deploy`.
-5. Nạp nội dung lần đầu từ máy: đặt `DATABASE_URL` trỏ tới Neon rồi chạy `npm run db:seed`.
+4. Deploy. Lệnh build tự chạy `prisma migrate deploy` và nạp nội dung chương 1 nếu CSDL còn trống (không ghi đè nội dung đã sửa trong trang quản trị).
 
 ### Tạo khoá đăng nhập Google
 1. Vào Google Cloud Console → APIs & Services → Credentials → *Create credentials* → *OAuth client ID* → loại *Web application*.

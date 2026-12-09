@@ -52,7 +52,7 @@ export default function EntryForm({ action, chapters, init }: {
       <label>Ví dụ (mỗi dòng một ví dụ)<textarea name="examples" rows={4} defaultValue={String(init.examples)} /></label>
       <label>Tài liệu tham khảo<input name="references" defaultValue={String(init.references)} /></label>
 
-      <label>Tác nhân (JSON: [{"{"}"name","formula","role","notes"{"}"}]) {!pr.ok && <span className="error"> Lỗi JSON: {pr.err}</span>}
+      <label>Tác nhân (JSON: {"[{\"name\", \"formula\", \"role\", \"notes\"}]"}) {!pr.ok && <span className="error"> Lỗi JSON: {pr.err}</span>}
         <textarea name="reagents" rows={8} className="mono" value={reag} onChange={(e) => setReag(e.target.value)} />
       </label>
 
