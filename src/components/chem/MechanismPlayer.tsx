@@ -14,30 +14,79 @@ function endAtoms(e: ArrowEnd): string[] {
   return [];
 }
 
+/** Một giai đoạn vẽ đủ mọi mũi tên (dùng cho slide tổng hợp) */
+function StepFull({ mech, i }: { mech: Mechanism; i: number }) {
+  const st = mech.steps[i];
+  const geoms = useMemo(() => st.arrows.map((a) => {
+    try { return arrowGeom(st.scene, a.from, a.to, a.bend ?? 30, a.half); } catch { return null; }
+  }), [st]);
+  const vb = fitBox(st.scene, st.arrows);
+  return (
+    <svg viewBox={vb.join(" ")} className="mech-svg" style={{ width: "100%", height: "auto", maxWidth: vb[2] * 1.1 }}>
+      <SceneLayers scene={st.scene} />
+      {geoms.map((g, k) => g ? (
+        <g key={k}>
+          <path d={g.d} fill="none" stroke={ARROW} strokeWidth={1.35} strokeLinecap="round" />
+          <path d={g.head} fill={ARROW} />
+        </g>
+      ) : null)}
+    </svg>
+  );
+}
+
+function Summary({ mech }: { mech: Mechanism }) {
+  return (
+    <div className="mech-summary">
+      {mech.steps.map((st, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && <div className="sum-arrow" aria-hidden>⟶</div>}
+          <figure className="sum-panel">
+            <figcaption>{i + 1}. {st.title}</figcaption>
+            <StepFull mech={mech} i={i} />
+          </figure>
+        </React.Fragment>
+      ))}
+      {mech.final && (
+        <>
+          <div className="sum-arrow" aria-hidden>⟶</div>
+          <figure className="sum-panel final">
+            <figcaption>{mech.final.title}</figcaption>
+            <svg viewBox={fitBox(mech.final.scene).join(" ")} className="mech-svg" style={{ width: "100%", height: "auto", maxWidth: fitBox(mech.final.scene)[2] * 1.1 }}>
+              <SceneLayers scene={mech.final.scene} />
+            </svg>
+          </figure>
+        </>
+      )}
+    </div>
+  );
+}
+
 export default function MechanismPlayer({ mech }: { mech: Mechanism }) {
-  const total = mech.steps.length + (mech.final ? 1 : 0);
+  const nMain = mech.steps.length + (mech.final ? 1 : 0);
+  const total = nMain + 1; // + slide tổng hợp
   const [step, setStep] = useState(0);
   const [shown, setShown] = useState(0);
 
-  const isFinal = step >= mech.steps.length;
-  const cur = isFinal ? null : mech.steps[step];
-  const scene = isFinal ? mech.final!.scene : cur!.scene;
+  const isSum = step >= nMain;
+  const isFinal = !isSum && step >= mech.steps.length;
+  const cur = isFinal || isSum ? null : mech.steps[step];
+  const scene = isSum ? mech.steps[0].scene : isFinal ? mech.final!.scene : cur!.scene;
   const nArrows = cur?.arrows.length ?? 0;
 
   const next = useCallback(() => {
-    if (!isFinal && shown < nArrows) setShown((s) => s + 1);
+    if (cur && shown < nArrows) setShown((s) => s + 1);
     else if (step < total - 1) {
       setStep((s) => s + 1);
       setShown(0);
     }
-  }, [isFinal, shown, nArrows, step, total]);
+  }, [cur, shown, nArrows, step, total]);
 
   const prev = useCallback(() => {
     if (shown > 0) setShown((s) => s - 1);
     else if (step > 0) {
       const p = step - 1;
       setStep(p);
-      setShown(mech.steps[p].arrows.length);
+      setShown(p < mech.steps.length ? mech.steps[p].arrows.length : 0);
     }
   }, [shown, step, mech.steps]);
 
@@ -72,7 +121,7 @@ export default function MechanismPlayer({ mech }: { mech: Mechanism }) {
   const vb = useMemo(() => fitBox(scene, cur?.arrows ?? []), [scene, cur]);
 
   const highlight = cur && shown > 0 ? [...endAtoms(cur.arrows[shown - 1].from), ...endAtoms(cur.arrows[shown - 1].to)] : undefined;
-  const atEnd = step === total - 1 && (isFinal || shown >= nArrows);
+  const atEnd = step === total - 1;
 
   return (
     <div className="mech">
@@ -84,13 +133,19 @@ export default function MechanismPlayer({ mech }: { mech: Mechanism }) {
         <div className="mech-steps" aria-label="Các giai đoạn">
           {Array.from({ length: total }, (_, i) => (
             <button key={i} className={"dot" + (i === step ? " on" : i < step ? " done" : "")}
-              onClick={() => { setStep(i); setShown(0); }} title={i < mech.steps.length ? mech.steps[i].title : mech.final?.title}>
-              {i < mech.steps.length ? i + 1 : "✓"}
+              onClick={() => { setStep(i); setShown(0); }} title={i < mech.steps.length ? mech.steps[i].title : i < nMain ? mech.final?.title : "Tổng hợp"}>
+              {i < mech.steps.length ? i + 1 : i < nMain ? "✓" : "Σ"}
             </button>
           ))}
         </div>
       </div>
 
+      {isSum ? (
+        <div className="mech-sum-wrap fade-in">
+          <div className="mech-stage-title">Tổng hợp: toàn bộ cơ chế</div>
+          <Summary mech={mech} />
+        </div>
+      ) : (
       <div className="mech-body">
         <div className="mech-canvas" onClick={next} title="Nhấp để hiện mũi tên tiếp theo">
           <div className="mech-stage-title">
@@ -113,6 +168,7 @@ export default function MechanismPlayer({ mech }: { mech: Mechanism }) {
           </svg>
           {!isFinal && shown < nArrows && <div className="mech-hint">Nhấp vào khung (hoặc phím →) để hiện mũi tên {shown + 1}/{nArrows}</div>}
           {!isFinal && shown >= nArrows && step < total - 1 && <div className="mech-hint">Nhấp để xem kết quả giai đoạn này →</div>}
+          {isFinal && <div className="mech-hint">Nhấp để xem slide tổng hợp →</div>}
         </div>
 
         <aside className="mech-explain">
@@ -138,6 +194,8 @@ export default function MechanismPlayer({ mech }: { mech: Mechanism }) {
           )}
         </aside>
       </div>
+
+      )}
 
       <div className="mech-controls">
         <button onClick={prev} disabled={step === 0 && shown === 0}>← Lùi</button>

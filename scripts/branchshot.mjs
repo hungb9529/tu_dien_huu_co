@@ -10,7 +10,11 @@ if (badge !== undefined) {
   const bs = await p.$$("g.mech-badge");
   await bs[+badge].click();
   await new Promise((r) => setTimeout(r, 500));
-  for (let i = 0; i < +clicks; i++) {
+  if (clicks === "sum") {
+    const ds = await p.$$(".mech-steps .dot");
+    await ds[ds.length - 1].click();
+    await new Promise((r) => setTimeout(r, 600));
+  } else for (let i = 0; i < +clicks; i++) {
     await (await p.$(".mech-canvas")).click();
     await new Promise((r) => setTimeout(r, 400));
   }

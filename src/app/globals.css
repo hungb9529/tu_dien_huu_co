@@ -386,3 +386,9 @@ a.tile:hover { background: color-mix(in srgb, var(--tc) 8%, #fff); transform: tr
 .mech-badge.on circle { fill: #dc2626; }
 .mech-badge:not(.static):not(.on) circle { animation: badgePulse 2s ease-in-out infinite; }
 @keyframes badgePulse { 0%, 100% { stroke-width: 2; } 50% { stroke-width: 5; stroke: #fde68a; } }
+.mech-sum-wrap { border: 1px dashed #94a3b8; border-radius: 14px; padding: 14px 16px; background: #fff; }
+.mech-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; margin-top: 8px; }
+.sum-panel { margin: 0; flex: 1 1 300px; max-width: 420px; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 10px; background: #f8fafc; }
+.sum-panel.final { border-color: #86efac; background: #f0fdf4; }
+.sum-panel figcaption { font-size: .88rem; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+.sum-arrow { font-size: 1.8rem; color: #64748b; line-height: 1; }
