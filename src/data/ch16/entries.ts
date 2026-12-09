@@ -28,7 +28,7 @@ export const chapter16 = {
   sourceRef: "Solomons 11e, chương 16 (tr. 720–770); đối chiếu Klein 4e ch. 19, Smith 3e ch. 20–21, Clayden 2e ch. 6, 9, 11",
   color: "#1f3a68",
   intro:
-    "Nhóm carbonyl C=O phân cực: carbon mang điện tích dương riêng phần (δ+) nên là trung tâm electrophile, oxygen mang δ− và có hai cặp electron tự do nên là trung tâm base/nucleophile. Phản ứng đặc trưng nhất của aldehyde và ketone là **cộng nucleophile vào liên kết C=O** (Solomons 11e, §16.6). Chương này hệ thống: cách gọi tên, tính chất vật lí, điều chế, các phản ứng cộng với nucleophile H, C, O, N, S, phản ứng Wittig, oxi hoá và cách nhận biết.",
+    "Nhóm carbonyl C=O phân cực: carbon mang điện tích dương riêng phần (δ+) nên là trung tâm electrophile, oxygen mang δ− và có hai cặp electron tự do nên là trung tâm base/nucleophile. Phản ứng đặc trưng nhất của aldehyde và ketone là **cộng nucleophile vào liên kết C=O**. Chương này hệ thống: cách gọi tên, tính chất vật lí, điều chế, các phản ứng cộng với nucleophile H, C, O, N, S, phản ứng Wittig, oxi hoá và cách nhận biết.",
 };
 
 export const entries16: EntrySeed[] = [
@@ -41,22 +41,22 @@ export const entries16: EntrySeed[] = [
     reagents: [],
     body: `### Cấu trúc nhóm carbonyl
 - Carbon carbonyl lai hoá sp^2, ba liên kết σ nằm trong một mặt phẳng, góc liên kết xấp xỉ 120°. Liên kết π tạo bởi xen phủ orbital p của C và O.
-- O âm điện hơn C nên liên kết C=O phân cực: C mang δ+, O mang δ− (Solomons 11e, §16.6).
+- O âm điện hơn C nên liên kết C=O phân cực: C mang δ+, O mang δ−.
 
 ### Danh pháp IUPAC
 - **Aldehyde**: thay đuôi *-e* của alkane bằng *-al*; carbon của –CHO luôn là C1, không cần ghi số chỉ vị trí. Ví dụ: methanal (formaldehyde), ethanal (acetaldehyde), 5-chloropentanal.
 - Nhóm –CHO gắn vào vòng: dùng hậu tố *carbaldehyde*, ví dụ cyclohexanecarbaldehyde; C_6H_5CHO thường gọi là benzaldehyde.
 - **Ketone**: thay đuôi *-e* bằng *-one*, đánh số sao cho C carbonyl có số nhỏ nhất. Ví dụ: butanone, pentan-2-one, pent-4-en-2-one (không gọi 1-penten-4-one).
 - Tên thông thường được IUPAC chấp nhận: acetone (propanone), acetophenone (1-phenylethanone), benzophenone (diphenylmethanone).
-- Khi là nhóm thế: –CHO là *formyl* (methanoyl), CH_3CO– là *acetyl* (ethanoyl) (Solomons 11e, §16.2).
+- Khi là nhóm thế: –CHO là *formyl* (methanoyl), CH_3CO– là *acetyl* (ethanoyl).
 
 ### Tính chất vật lí
-- Phân tử aldehyde/ketone không tạo liên kết hydrogen với nhau nhưng có tương tác lưỡng cực mạnh, nên nhiệt độ sôi: alkane < aldehyde, ketone < alcohol (cùng phân tử khối). Ví dụ: butane −0,5 °C; propanal 49 °C; acetone 56,1 °C; propan-1-ol 97,2 °C (Solomons 11e, Bảng 16.1).
+- Phân tử aldehyde/ketone không tạo liên kết hydrogen với nhau nhưng có tương tác lưỡng cực mạnh, nên nhiệt độ sôi: alkane < aldehyde, ketone < alcohol (cùng phân tử khối). Ví dụ: butane −0,5 °C; propanal 49 °C; acetone 56,1 °C; propan-1-ol 97,2 °C.
 - O carbonyl nhận liên kết hydrogen từ nước, nên aldehyde/ketone phân tử khối nhỏ tan tốt; acetone và acetaldehyde tan vô hạn trong nước.
 
 ### Khả năng phản ứng: aldehyde > ketone
 - **Không gian**: aldehyde có một nhóm là H nên sản phẩm tứ diện ít chen chúc hơn.
-- **Điện tử**: nhóm alkyl đẩy electron làm giảm δ+ ở carbon carbonyl; ketone có hai nhóm alkyl nên kém hoạt động hơn. Nhóm hút electron như –CF_3, –CCl_3 làm tăng khả năng cộng (Solomons 11e, §16.6B).`,
+- **Điện tử**: nhóm alkyl đẩy electron làm giảm δ+ ở carbon carbonyl; ketone có hai nhóm alkyl nên kém hoạt động hơn. Nhóm hút electron như –CF_3, –CCl_3 làm tăng khả năng cộng.`,
     mechanisms: [],
     examples: [
       "CH_3CH_2CH_2CHO: butanal; CH_3COCH_2CH_3: butanone; (CH_3)_2CHCHO: 2-methylpropanal (ba đồng phân C_4H_8O có nhóm C=O).",
@@ -81,7 +81,7 @@ export const entries16: EntrySeed[] = [
       { name: "DIBAL-H", formula: "(i-Bu)_2AlH", role: "Chất khử, acid Lewis", notes: "Khử ester và nitrile thành aldehyde; cần nhiệt độ thấp (−78 °C) và kiểm soát lượng." },
     ],
     body: `### Vì sao không khử trực tiếp carboxylic acid thành aldehyde?
-LiAlH_4 khử carboxylic acid đến tận alcohol bậc I, vì aldehyde sinh ra dễ bị khử hơn chất ban đầu và LiAlH_4 vẫn còn dư trong hỗn hợp. Giải pháp là dùng dẫn xuất dễ khử hơn (acyl chloride, ester, nitrile) và chất khử yếu, cồng kềnh hơn (Solomons 11e, §16.4C).
+LiAlH_4 khử carboxylic acid đến tận alcohol bậc I, vì aldehyde sinh ra dễ bị khử hơn chất ban đầu và LiAlH_4 vẫn còn dư trong hỗn hợp. Giải pháp là dùng dẫn xuất dễ khử hơn (acyl chloride, ester, nitrile) và chất khử yếu, cồng kềnh hơn.
 
 ### Các phương pháp chính
 1. **Oxi hoá alcohol bậc I**: PCC/CH_2Cl_2 hoặc Swern. Không dùng K_2Cr_2O_7/H_2SO_4 hay KMnO_4 vì sẽ oxi hoá tiếp thành acid.
@@ -115,9 +115,9 @@ LiAlH_4 khử carboxylic acid đến tận alcohol bậc I, vì aldehyde sinh ra
 1. **Oxi hoá alcohol bậc II**: H_2CrO_4, PCC hoặc Swern.
 2. **Ozon phân alkene** có nhóm thế trên carbon của C=C.
 3. **Hydrat hoá alkyne** (HgSO_4/H_2SO_4): theo quy tắc Markovnikov, alkyne đầu mạch cho methyl ketone.
-4. **Acyl hoá Friedel–Crafts**: ArH + RCOCl/AlCl_3 → ArCOR (Solomons 11e, §15.7).
+4. **Acyl hoá Friedel–Crafts**: ArH + RCOCl/AlCl_3 → ArCOR.
 5. **Từ nitrile**: R–C≡N + R′MgBr → muối imine → (H_3O^+) → RCOR′.
-6. **Từ acyl chloride + Gilman**: RCOCl + R′_2CuLi → RCOR′. Grignard không dùng được vì cộng tiếp vào ketone tạo alcohol bậc III (Solomons 11e, §16.5).
+6. **Từ acyl chloride + Gilman**: RCOCl + R′_2CuLi → RCOR′. Grignard không dùng được vì cộng tiếp vào ketone tạo alcohol bậc III.
 
 ### Lưu ý khi chọn phương pháp
 - Muốn tăng mạch carbon: dùng nitrile + Grignard, Gilman + acyl chloride, hoặc Friedel–Crafts.
@@ -149,12 +149,12 @@ LiAlH_4 khử carboxylic acid đến tận alcohol bậc I, vì aldehyde sinh ra
 ### Kiểu 2: nucleophile yếu, xúc tác acid
 1. O carbonyl nhận H^+ (hoặc phối trí với acid Lewis) → cation oxonium.
 2. Nucleophile yếu cộng vào carbon.
-3. Base tách proton khỏi nguyên tử mang điện dương, tái tạo xúc tác (Solomons 11e, §16.6).
+3. Base tách proton khỏi nguyên tử mang điện dương, tái tạo xúc tác.
 
 ### Tính thuận nghịch và lập thể
-- Nhiều phản ứng cộng vào C=O thuận nghịch, sản phẩm phụ thuộc vị trí cân bằng (Solomons 11e, §16.6A).
+- Nhiều phản ứng cộng vào C=O thuận nghịch, sản phẩm phụ thuộc vị trí cân bằng.
 - Vì nucleophile tấn công được hai mặt của nhóm C=O phẳng, nếu sản phẩm có tâm lập thể mới và chất đầu không có tâm lập thể nào khác thì thu được hỗn hợp racemic.
-- Sản phẩm cộng có thể phản ứng tiếp, phổ biến nhất là **tách nước** (tạo imine, enamine, alkene...) (Solomons 11e, §16.6C).`,
+- Sản phẩm cộng có thể phản ứng tiếp, phổ biến nhất là **tách nước** (tạo imine, enamine, alkene...).`,
     mechanisms: [],
     examples: [
       "Acetaldehyde + HCN/CN^- → 2-hydroxypropanenitrile (racemic).",
@@ -207,7 +207,7 @@ Ketone không đối xứng (R ≠ R′, không có tâm lập thể khác) tạ
     ],
     body: `### Đặc điểm tác nhân
 - C âm điện hơn Mg và Li, liên kết C–M phân cực về phía C nên carbon có tính chất như carbanion: vừa là **nucleophile mạnh** vừa là **base rất mạnh**.
-- Mg^{2+} đóng vai trò acid Lewis, phối trí với O carbonyl (Solomons 11e, Practice Problem 16.5).
+- Mg^{2+} đóng vai trò acid Lewis, phối trí với O carbonyl.
 
 ### Sơ đồ sản phẩm
 | Chất carbonyl | Sản phẩm sau H_3O^+ |
@@ -249,7 +249,7 @@ Ketone không đối xứng (R ≠ R′, không có tâm lập thể khác) tạ
 ### Điều kiện
 - Tạo acetal: alcohol dư, xúc tác acid khan, tách nước.
 - Thuỷ phân acetal: H_3O^+ dư nước (đảo ngược mọi giai đoạn).
-- Acetal **bền trong base**, với nucleophile, chất khử hydride, Grignard, nên dùng làm **nhóm bảo vệ** C=O (Solomons 11e, §16.7C).
+- Acetal **bền trong base**, với nucleophile, chất khử hydride, Grignard, nên dùng làm **nhóm bảo vệ** C=O.
 
 ### Ví dụ chiến lược bảo vệ
 Muốn khử ester mà giữ nguyên ketone trong cùng phân tử: (1) chuyển ketone thành acetal vòng bằng ethylene glycol/H^+; (2) LiAlH_4 khử ester; (3) H_3O^+ gỡ bảo vệ.`,
@@ -277,7 +277,7 @@ Muốn khử ester mà giữ nguyên ketone trong cùng phân tử: (1) chuyển
 - Thioacetal + H_2/Raney Ni → R_2CH_2 + NiS + ...
 
 ### Ý nghĩa
-Ba cách chuyển C=O thành CH_2 bổ trợ nhau theo môi trường (Solomons 11e, §16.8C):
+Ba cách chuyển C=O thành CH_2 bổ trợ nhau theo môi trường:
 - **Clemmensen**: Zn(Hg), HCl, môi trường acid.
 - **Wolff–Kishner**: NH_2NH_2, KOH, môi trường base, đun nóng.
 - **Thioacetal + Raney Ni**: điều kiện trung tính.`,
@@ -302,9 +302,9 @@ Ba cách chuyển C=O thành CH_2 bổ trợ nhau theo môi trường (Solomons 
     body: `### Vì sao pH khoảng 4–5?
 - Acid quá mạnh: amine bị proton hoá thành R″NH_3^+, mất cặp electron tự do, không còn là nucleophile.
 - Acid quá yếu: bước proton hoá –OH (tạo nhóm rời H_2O) chậm.
-Vì vậy tốc độ cực đại ở pH trung gian (Solomons 11e, §16.8A).
+Vì vậy tốc độ cực đại ở pH trung gian.
 
-### Các dẫn xuất (Solomons 11e, Bảng 16.2)
+### Các dẫn xuất
 | Tác nhân | Sản phẩm |
 |---|---|
 | R″NH_2 | imine R_2C=NR″ |
@@ -338,11 +338,11 @@ Imine bị thuỷ phân trong H_3O^+ về carbonyl và amine (đảo ngược c�
     body: `### So sánh với imine
 - Hai cơ chế giống nhau đến ion iminium.
 - Iminium từ amine bậc I còn H trên N → mất H^+ ở N → **imine**.
-- Iminium từ amine bậc II không còn H trên N → mất H^+ ở **carbon α** → **enamine** (Solomons 11e, §16.8D).
+- Iminium từ amine bậc II không còn H trên N → mất H^+ ở **carbon α** → **enamine**.
 - Amine bậc III không tạo sản phẩm cộng bền vì điện tích dương trên N không thể trung hoà bằng cách mất proton.
 
 ### Ứng dụng
-Enamine là nucleophile ở carbon α (tổng hợp Stork, Solomons 11e §18.9), học kĩ ở chương enol/enolate.`,
+Enamine là nucleophile ở carbon α (tổng hợp Stork), học kĩ ở chương enol/enolate.`,
     mechanisms: [mechEnamine],
     examples: [
       "Cyclohexanone + pyrrolidine (TsOH, tách nước) → 1-(cyclohex-1-en-1-yl)pyrrolidine.",
@@ -366,7 +366,7 @@ Enamine là nucleophile ở carbon α (tổng hợp Stork, Solomons 11e §18.9),
 2. HO^- tách H trên N; anion proton hoá ở C (hỗ biến).
 3. HO^- tách H thứ hai trên N.
 4. Tách N_2 (khí, bền) tạo carbanion.
-5. Carbanion nhận proton của nước (Klein 4e, Mechanism 19.8).
+5. Carbanion nhận proton của nước.
 
 ### Chọn phương pháp khử C=O → CH_2
 - Chất nhạy với acid: dùng Wolff–Kishner.
@@ -391,7 +391,7 @@ Enamine là nucleophile ở carbon α (tổng hợp Stork, Solomons 11e §18.9),
       { name: "Hydrogen cyanide / sodium cyanide", formula: "HCN; NaCN + H_2SO_4 (hoặc HCl)", role: "Nguồn nucleophile ^-CN", notes: "HCN rất độc, thường tạo tại chỗ. Ion CN^- là nucleophile thực sự." },
     ],
     body: `### Đặc điểm
-- HCN là acid yếu (pK_a ≈ 9), bản thân phân tử HCN là nucleophile kém; cần lượng nhỏ CN^- (base) để khơi mào (Solomons 11e, §16.9).
+- HCN là acid yếu (pK_a ≈ 9), bản thân phân tử HCN là nucleophile kém; cần lượng nhỏ CN^- (base) để khơi mào.
 - Phản ứng thuận nghịch; cân bằng thuận lợi với aldehyde và ketone ít cản trở.
 
 ### Chuyển hoá tiếp của cyanohydrin
@@ -422,16 +422,16 @@ Enamine là nucleophile ở carbon α (tổng hợp Stork, Solomons 11e §18.9),
 1. Ph_3P + R″_2CHX → [Ph_3P^+–CHR″_2] X^- (S_N2).
 2. [Ph_3P^+–CHR″_2] + BuLi → Ph_3P=CR″_2 + BuH + LiX (acid–base).
 
-### Cơ chế (Solomons 11e, §16.10)
+### Cơ chế
 Ylide và carbonyl kết hợp thành vòng **oxaphosphetane** bốn cạnh, sau đó vòng phân huỷ thành alkene và Ph_3P=O. Động lực là liên kết P=O rất bền.
 
 ### Lập kế hoạch tổng hợp Wittig
 - Tách liên kết C=C của sản phẩm thành hai phần: một phần là carbonyl, phần kia là ylide.
-- Ưu tiên phần ylide đi từ alkyl halide ít cản trở (bậc I tốt nhất) vì bước 1 là S_N2 (Solomons 11e, §16.10A).
+- Ưu tiên phần ylide đi từ alkyl halide ít cản trở (bậc I tốt nhất) vì bước 1 là S_N2.
 - Ưu điểm so với tách nước của alcohol: vị trí C=C xác định, không có hỗn hợp đồng phân vị trí.`,
     mechanisms: [mechWittig],
     examples: [
-      "Cyclohexanone + Ph_3P=CH_2 → methylenecyclohexane (86%) + Ph_3P=O (Solomons 11e).",
+      "Cyclohexanone + Ph_3P=CH_2 → methylenecyclohexane (86%) + Ph_3P=O.",
       "Benzaldehyde + Ph_3P=CHCH_3 → prop-1-en-1-ylbenzene (hỗn hợp E/Z).",
     ],
     references: "Solomons 11e §16.10, 16.10A–B; Klein 4e §19.10; Smith 3e §21.10; Clayden 2e ch. 11, 27",
@@ -450,11 +450,11 @@ Ylide và carbonyl kết hợp thành vòng **oxaphosphetane** bốn cạnh, sau
       { name: "Potassium permanganate", formula: "KMnO_4, HO^-, sau đó H_3O^+", role: "Chất oxi hoá mạnh", notes: "Aldehyde → acid; đun nóng với ketone vòng có thể cắt mạch (cyclopentanone → pentanedioic acid)." },
     ],
     body: `### Vì sao aldehyde dễ bị oxi hoá?
-Aldehyde có liên kết C–H ở carbon carbonyl; trong nước, aldehyde tạo một phần hydrate R–CH(OH)_2, dạng này bị oxi hoá giống alcohol. Ketone không có H trên carbon carbonyl nên không bị oxi hoá trong điều kiện êm dịu (Solomons 11e, §16.11).
+Aldehyde có liên kết C–H ở carbon carbonyl; trong nước, aldehyde tạo một phần hydrate R–CH(OH)_2, dạng này bị oxi hoá giống alcohol. Ketone không có H trên carbon carbonyl nên không bị oxi hoá trong điều kiện êm dịu.
 
 ### Phân biệt aldehyde và ketone
-- **Tollens** (gương bạc): aldehyde dương tính; ketone âm tính trừ α-hydroxy ketone (Solomons 11e, §16.13B).
-- **2,4-DNPH**: cả aldehyde và ketone đều cho kết tủa màu cam/vàng; dùng phân biệt hợp chất carbonyl với hợp chất không có C=O (Solomons 11e, §16.13A).`,
+- **Tollens** (gương bạc): aldehyde dương tính; ketone âm tính trừ α-hydroxy ketone.
+- **2,4-DNPH**: cả aldehyde và ketone đều cho kết tủa màu cam/vàng; dùng phân biệt hợp chất carbonyl với hợp chất không có C=O.`,
     mechanisms: [],
     examples: [
       "CH_3CHO + CrO_3/H_3O^+ → CH_3COOH.",
@@ -475,7 +475,7 @@ Aldehyde có liên kết C–H ở carbon carbonyl; trong nước, aldehyde tạ
       { name: "meta-Chloroperoxybenzoic acid", formula: "mCPBA, 3-ClC_6H_4CO_3H", role: "Peroxy acid, chất oxi hoá", notes: "Cung cấp nguyên tử O; nhóm rời là 3-chlorobenzoate." },
       { name: "Peroxy acid khác", formula: "CF_3CO_3H, CH_3CO_3H", role: "Chất oxi hoá", notes: "CF_3CO_3H hoạt động mạnh hơn." },
     ],
-    body: `### Khả năng chuyển vị (Solomons 11e, §16.12)
+    body: `### Khả năng chuyển vị
 **H > phenyl > alkyl bậc III > alkyl bậc II > alkyl bậc I > methyl**
 
 Nhóm có khả năng chuyển vị lớn hơn sẽ nằm ở phía O của ester (–O–R). Nhóm chuyển vị giữ nguyên cấu hình tâm lập thể.
@@ -510,7 +510,7 @@ Nhóm có khả năng chuyển vị lớn hơn sẽ nằm ở phía O của este
 - ^1H: H của –CHO ở δ 9–12 (bị chắn yếu mạnh); H ở carbon α ở δ 2,0–2,3; methyl ketone có singlet 3H gần δ 2,1.
 - ^{13}C: carbon carbonyl ở δ 180–220.
 
-Số liệu theo Solomons 11e, §16.14; đối chiếu Smith 3e, §21.4.`,
+`,
     mechanisms: [],
     examples: ["Phổ IR có vạch 1730 cm^{-1} và 2720 cm^{-1}: gợi ý aldehyde no mạch hở."],
     references: "Solomons 11e §16.14; Smith 3e §21.4; Klein 4e §19.13",

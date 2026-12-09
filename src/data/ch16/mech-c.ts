@@ -15,7 +15,7 @@ export const mechWolffKishner: Mechanism = {
   steps: [
     {
       title: "Base tách proton của nhóm –NH₂",
-      note: "Giai đoạn đầu (không vẽ) là tạo hydrazone R_2C=N–NH_2 từ carbonyl và hydrazine, cơ chế giống tạo imine (Solomons 11e, §16.8C; Klein 4e, Mechanism 19.8).",
+      note: "Giai đoạn đầu (không vẽ) là tạo hydrazone R_2C=N–NH_2 từ carbonyl và hydrazine, cơ chế giống tạo imine.",
       scene: scene(560, 230,
         at("C", 120, 130, "C"), at("R", 120, 86, "R", { al: "c" }), at("R2", 76, 130, "R′", { al: "r" }),
         at("N1", 164, 130, "N", { lp: [270] }), at("N2", 202, 108, "N", { lp: [150] }), at("Ha", 202, 66, "H"), at("Hb", 240, 126, "H"),
@@ -33,7 +33,7 @@ export const mechWolffKishner: Mechanism = {
     },
     {
       title: "Proton hoá ở carbon (hỗ biến do base)",
-      note: "Anion có cộng hưởng: điện tích âm phân bố trên N và trên C. Proton gắn vào C, chuyển C=N–N thành C–N=N (Solomons gọi đây là sự hỗ biến do base, chuyển H từ N sang C).",
+      note: "Anion có cộng hưởng: điện tích âm phân bố trên N và trên C. Proton gắn vào C, chuyển C=N–N thành C–N=N.",
       scene: scene(560, 260,
         at("C", 120, 130, "C"), at("R", 120, 86, "R", { al: "c" }), at("R2", 76, 130, "R′", { al: "r" }),
         at("N1", 164, 130, "N", { lp: [270] }), at("N2", 202, 108, "N", { charge: "-", ca: 30, cd: 15, lp: [330, 140] }), at("Ha", 202, 66, "H"),
@@ -109,7 +109,7 @@ export const mechWolffKishner: Mechanism = {
   final: {
     title: "Sản phẩm: alkane (C=O → CH₂)",
     scene: scene(520, 200, tetra("t", 150, 110, "R", "R′", { label: "H", o: { color: NEW } }, { label: "H", o: { color: NEW } }), tx(300, 115, "+  N_2  +  H_2O", { size: 15 })),
-    note: "Wolff–Kishner thực hiện trong base mạnh, bổ trợ cho khử Clemmensen (Zn(Hg), HCl, môi trường acid) và khử thioacetal bằng Raney Ni (Solomons 11e, §16.8C; Smith 3e, §18.14B).",
+    note: "Wolff–Kishner thực hiện trong base mạnh, bổ trợ cho khử Clemmensen (Zn(Hg), HCl, môi trường acid) và khử thioacetal bằng Raney Ni.",
   },
 };
 
@@ -120,7 +120,7 @@ export const mechWittig: Mechanism = {
   steps: [
     {
       title: "Cộng vòng [2+2] tạo oxaphosphetane",
-      note: "Theo nghiên cứu của Vedejs được Solomons trích dẫn, ylide và carbonyl kết hợp trực tiếp thành vòng bốn cạnh oxaphosphetane (Solomons 11e, §16.10).",
+      note: "Ylide và carbonyl kết hợp trực tiếp thành vòng bốn cạnh oxaphosphetane.",
       scene: scene(520, 230,
         carbonyl("k", 150, 150, "R", "R′", { lp: [150, 90] }),
         at("Cy", 270, 150, "C", { charge: "-", ca: 315, cd: 15, lp: [180] }), at("P", 270, 106, "P", { charge: "+", ca: 135, cd: 15 }),
@@ -138,7 +138,7 @@ export const mechWittig: Mechanism = {
     },
     {
       title: "Oxaphosphetane phân huỷ (cộng vòng ngược)",
-      note: "Động lực là liên kết P=O rất bền (DH° ≈ 540 kJ mol^{-1}) trong triphenylphosphine oxide (Solomons 11e, §16.10).",
+      note: "Động lực là liên kết P=O rất bền (DH° ≈ 540 kJ mol^{-1}) trong triphenylphosphine oxide.",
       scene: scene(520, 230,
         at("C1", 150, 150, "C"), at("C2", 200, 150, "C"), at("O", 150, 104, "O", { lp: [180, 90] }), at("P", 200, 104, "P"),
         at("Ph", 228, 84, "Ph3", { al: "l" }),
@@ -162,7 +162,7 @@ export const mechWittig: Mechanism = {
       at("a1", 112, 88, "R", { al: "r" }), at("a2", 112, 132, "R′", { al: "r" }), at("b1", 234, 88, "R″", { al: "l" }), at("b2", 234, 132, "R″", { al: "l" }),
       bd("C1", "C2", 2), bd("C1", "a1"), bd("C1", "a2"), bd("C2", "b1"), bd("C2", "b2"),
       tx(340, 115, "+  Ph_3P=O", { size: 15 })),
-    note: "C=O được thay bằng C=C đúng tại vị trí nhóm carbonyl ban đầu. Hai nhóm R″ trên ylide có thể giống hoặc khác nhau, kể cả là H (ví dụ Ph_3P=CH_2 cho nhóm =CH_2). Cách lập kế hoạch: tách C=C của sản phẩm thành phần carbonyl và phần ylide; ylide nên đi từ alkyl halide bậc I hoặc II vì bước tạo muối phosphonium là S_N2 (Solomons 11e, §16.10A; Klein 4e, §19.10; Clayden 2e, ch. 11 và 27).",
+    note: "C=O được thay bằng C=C đúng tại vị trí nhóm carbonyl ban đầu. Hai nhóm R″ trên ylide có thể giống hoặc khác nhau, kể cả là H (ví dụ Ph_3P=CH_2 cho nhóm =CH_2). Cách lập kế hoạch: tách C=C của sản phẩm thành phần carbonyl và phần ylide; ylide nên đi từ alkyl halide bậc I hoặc II vì bước tạo muối phosphonium là S_N2.",
   },
 };
 
@@ -182,7 +182,7 @@ export const mechBaeyerVilliger: Mechanism = {
   steps: [
     {
       title: "Proton hoá nhóm carbonyl",
-      note: "Solomons mô tả peroxy acid tấn công carbonyl đã bị proton hoá. Ở đây proton lấy từ chính peroxy acid.",
+      note: "Peroxy acid tấn công carbonyl đã bị proton hoá. Ở đây proton lấy từ chính peroxy acid.",
       scene: scene(560, 220, carbonyl("k", 130, 150, "R", "R′", { lp: [20, 150] }), peracid("a", 214, 106)),
       arrows: [
         { from: { lp: "kO", ang: 20 }, to: { atom: "aH" }, bend: -22,
@@ -214,7 +214,7 @@ export const mechBaeyerVilliger: Mechanism = {
     },
     {
       title: "Nhóm thế chuyển vị sang O, tách carboxylate",
-      note: "Khả năng chuyển vị (migratory aptitude): H > phenyl > alkyl bậc III > bậc II > bậc I > methyl (Solomons 11e, §16.12). Nhóm chuyển vị giữ nguyên cấu hình.",
+      note: "Khả năng chuyển vị (migratory aptitude): H > phenyl > alkyl bậc III > bậc II > bậc I > methyl. Nhóm chuyển vị giữ nguyên cấu hình.",
       scene: scene(560, 300,
         tetra("t", 150, 110, { label: "O", o: { lp: [20, 200] } }, "R", { label: "R′", o: { color: NEW } }, { label: "O", o: { lp: [180, 0] } }),
         at("uH", 126, 44, "H"), bd("tU", "uH"),
@@ -237,7 +237,7 @@ export const mechBaeyerVilliger: Mechanism = {
   final: {
     title: "Sản phẩm: ester (ketone mạch vòng tạo lactone)",
     scene: scene(560, 200, carbonyl("k", 150, 120, "R", { label: "OR′", o: { color: NEW } }), tx(320, 125, "+  ArCO_2H", { size: 15 })),
-    note: "Ester proton hoá mất H^+ cho anion carboxylate, thu ester và ArCO_2H. Ví dụ: acetophenone → phenyl acetate; cyclohexanone → lactone vòng 7 (Solomons 11e, §16.12; Klein 4e, §19.11). Với aldehyde, H chuyển vị nên sản phẩm là carboxylic acid.",
+    note: "Ester proton hoá mất H^+ cho anion carboxylate, thu ester và ArCO_2H. Ví dụ: acetophenone → phenyl acetate; cyclohexanone → lactone vòng 7. Với aldehyde, H chuyển vị nên sản phẩm là carboxylic acid.",
   },
 };
 
@@ -282,6 +282,6 @@ export const mechDIBAL: Mechanism = {
     title: "Chất trung gian tứ diện → aldehyde khi thuỷ phân",
     scene: scene(560, 200, tetra("t", 140, 110, "OAl(i-Bu)2", "R", "OR′", { label: "H", o: { color: NEW } }),
       tx(330, 100, "H_2O", { size: 14, color: "#0f6b6b" }), tx(330, 125, "⟶  RCHO + R′OH", { size: 15 })),
-    note: "Ở −78 °C chất trung gian tứ diện không tách nhóm R′O^- nên aldehyde chưa hình thành và không bị khử tiếp. Khi thêm nước, chất trung gian bị thuỷ phân thành hemiacetal rồi tách R′OH cho aldehyde (Solomons 11e, §16.4C; Smith 3e, §20.7).",
+    note: "Ở −78 °C chất trung gian tứ diện không tách nhóm R′O^- nên aldehyde chưa hình thành và không bị khử tiếp. Khi thêm nước, chất trung gian bị thuỷ phân thành hemiacetal rồi tách R′OH cho aldehyde.",
   },
 };

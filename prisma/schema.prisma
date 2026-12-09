@@ -78,6 +78,7 @@ model Chapter {
   sourceRef String?
   intro     String     @db.Text
   color     String     @default("#1f3a68")
+  contentHash String?
   published Boolean    @default(true)
   entries   Entry[]
   questions Question[]

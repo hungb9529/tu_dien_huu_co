@@ -8,6 +8,7 @@ export default function QuizRunner({ chapterId, questions, loggedIn }: { chapter
   const [ans, setAns] = useState<Record<string, number>>({});
   const [done, setDone] = useState(false);
   const [saved, setSaved] = useState<string | null>(null);
+  const [cur, setCur] = useState(0);
   const score = useMemo(() => questions.filter((q) => ans[q.id] === q.answer).length, [ans, questions]);
   const byLevel = LEVEL_ORDER.map((lv) => {
     const qs = questions.filter((q) => q.level === lv);
@@ -16,6 +17,7 @@ export default function QuizRunner({ chapterId, questions, loggedIn }: { chapter
 
   async function submit() {
     setDone(true);
+    setCur(0);
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (!loggedIn) return;
     const r = await fetch("/api/attempts", {
@@ -41,15 +43,24 @@ export default function QuizRunner({ chapterId, questions, loggedIn }: { chapter
           <button className="btn btn-ghost" onClick={() => { setAns({}); setDone(false); setSaved(null); }}>Làm lại</button>
         </div>
       )}
-      {questions.map((q, i) => (
-        <QuestionCard key={q.id} q={q} index={i} chosen={ans[q.id] ?? null} reveal={done} onChoose={(c) => setAns({ ...ans, [q.id]: c })} />
-      ))}
-      {!done && (
-        <div className="submit-bar">
-          <span>Đã trả lời {answered}/{questions.length}</span>
-          <button className="btn btn-primary" onClick={submit}>Nộp bài và xem lời giải</button>
-        </div>
-      )}
+      <div className="q-dots">
+        {questions.map((q, i) => {
+          const st = done ? (ans[q.id] === q.answer ? " ok" : " bad") : ans[q.id] !== undefined ? " done" : "";
+          return <button key={q.id} className={"q-dot" + st + (i === cur ? " on" : "")} onClick={() => setCur(i)}>{i + 1}</button>;
+        })}
+      </div>
+      {(() => {
+        const q = questions[cur];
+        return <QuestionCard key={q.id} q={q} index={cur} chosen={ans[q.id] ?? null} reveal={done} onChoose={(c) => setAns({ ...ans, [q.id]: c })} />;
+      })()}
+      <div className="q-nav">
+        <button className="btn btn-ghost" disabled={cur === 0} onClick={() => setCur(cur - 1)}>← Câu trước</button>
+        {cur < questions.length - 1 ? (
+          <button className="btn btn-primary" onClick={() => setCur(cur + 1)}>Câu sau →</button>
+        ) : !done ? (
+          <button className="btn btn-primary" onClick={submit}>Nộp bài ({answered}/{questions.length})</button>
+        ) : <span />}
+      </div>
     </div>
   );
 }

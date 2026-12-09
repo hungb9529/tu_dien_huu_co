@@ -86,7 +86,7 @@ export const mechNaBH4: Mechanism = {
       tetra("t", 170, 120, "OH", "R", "R′", { label: "H", o: { color: NEW } }),
       tx(300, 125, "+   EtO^-", { size: 16 }),
     ),
-    note: "Aldehyde (R′ = H) tạo alcohol bậc I, ketone tạo alcohol bậc II. Một BH_4^- có thể chuyển lần lượt cả bốn hydride (Solomons 11e, §12.3). Với LiAlH_4 phải dùng ether khan, sau đó mới thêm H_2O/H_3O^+ để proton hoá, vì LiAlH_4 phản ứng mãnh liệt với nước.",
+    note: "Aldehyde (R′ = H) tạo alcohol bậc I, ketone tạo alcohol bậc II. Một BH_4^- có thể chuyển lần lượt cả bốn hydride. Với LiAlH_4 phải dùng ether khan, sau đó mới thêm H_2O/H_3O^+ để proton hoá, vì LiAlH_4 phản ứng mãnh liệt với nước.",
   },
 };
 
@@ -146,7 +146,7 @@ export const mechGrignard: Mechanism = {
   final: {
     title: "Sản phẩm: alcohol có thêm mạch carbon",
     scene: scene(520, 220, tetra("t", 170, 120, "OH", "R", "R′", { label: "R″", o: { color: NEW } }), tx(320, 125, "+  H_2O  +  Mg^{2+}, Br^-", { size: 15 })),
-    note: "HCHO → alcohol bậc I; aldehyde khác → alcohol bậc II; ketone → alcohol bậc III. Mạch carbon tăng thêm số carbon của R″ (Solomons 11e, §12.8; Smith 3e, §20.10).",
+    note: "HCHO → alcohol bậc I; aldehyde khác → alcohol bậc II; ketone → alcohol bậc III. Mạch carbon tăng thêm số carbon của R″.",
   },
 };
 
@@ -157,7 +157,7 @@ export const mechCyanohydrin: Mechanism = {
   steps: [
     {
       title: "Ion cyanide tấn công carbon carbonyl",
-      note: "HCN là acid yếu (pK_a ≈ 9) và nucleophile kém; tác nhân tấn công thực sự là ion CN^-, vì vậy phản ứng cần xúc tác base (Solomons 11e, §16.9).",
+      note: "HCN là acid yếu (pK_a ≈ 9) và nucleophile kém; tác nhân tấn công thực sự là ion CN^-, vì vậy phản ứng cần xúc tác base.",
       scene: scene(
         520, 220,
         at("N", 70, 125, "N", { lp: [180] }),
@@ -203,6 +203,6 @@ export const mechCyanohydrin: Mechanism = {
   final: {
     title: "Sản phẩm: cyanohydrin (α-hydroxynitrile)",
     scene: scene(520, 220, tetra("t", 170, 120, "OH", "R", "R′", { label: "CN", o: { color: NEW } }), tx(320, 125, "+  ^-C≡N (tái tạo)", { size: 15 })),
-    note: "Phản ứng thuận nghịch; thuận lợi với aldehyde và ketone ít cản trở. Nhóm –CN có thể thuỷ phân thành –COOH hoặc khử thành –CH_2NH_2 (Solomons 11e, §16.9; Klein 4e, §19.10).",
+    note: "Phản ứng thuận nghịch; thuận lợi với aldehyde và ketone ít cản trở. Nhóm –CN có thể thuỷ phân thành –COOH hoặc khử thành –CH_2NH_2.",
   },
 };

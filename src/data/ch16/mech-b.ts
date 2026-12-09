@@ -27,7 +27,7 @@ export const mechAcetal: Mechanism = {
   steps: [
     {
       title: "Proton hoá oxygen carbonyl",
-      note: "Trong alcohol khan, HCl proton hoá alcohol tạo R″OH_2^+; đây là dạng acid thực sự trong dung dịch (Solomons 11e, §16.7B).",
+      note: "Trong alcohol khan, HCl proton hoá alcohol tạo R″OH_2^+; đây là dạng acid thực sự trong dung dịch.",
       scene: scene(520, 220, carbonyl("k", 150, 150, "R", "R′", { lp: [20, 150] }), protAlc("a", 236, 106)),
       arrows: [
         { from: { lp: "kO", ang: 20 }, to: { atom: "aH" }, bend: -22,
@@ -144,7 +144,7 @@ export const mechAcetal: Mechanism = {
   final: {
     title: "Sản phẩm: acetal",
     scene: scene(520, 220, tetra("t", 150, 120, "OR″", "R", "R′", "OR″"), tx(300, 125, "+  H_2O", { size: 15 })),
-    note: "Mọi giai đoạn đều thuận nghịch. Dùng dư alcohol và tách nước để thu acetal; ngược lại, đun acetal với H_3O^+ dư nước sẽ thuỷ phân về aldehyde/ketone. Acetal bền trong môi trường base nên được dùng để bảo vệ nhóm C=O (Solomons 11e, §16.7B–C; Klein 4e, §19.5; Clayden 2e, ch. 11).",
+    note: "Mọi giai đoạn đều thuận nghịch. Dùng dư alcohol và tách nước để thu acetal; ngược lại, đun acetal với H_3O^+ dư nước sẽ thuỷ phân về aldehyde/ketone. Acetal bền trong môi trường base nên được dùng để bảo vệ nhóm C=O.",
   },
 };
 
@@ -157,7 +157,7 @@ function amineMech(kind: "imine" | "enamine"): Mechanism {
   const steps: Mechanism["steps"] = [
     {
       title: en ? "Amine bậc II cộng vào nhóm carbonyl" : "Amine bậc I cộng vào nhóm carbonyl",
-      note: en ? "Cần ít nhất một H ở carbon α (cạnh C=O) để tạo được enamine." : "pH tối ưu khoảng 4–5: acid quá mạnh sẽ proton hoá hết amine (mất tính nucleophile), acid quá yếu thì bước tách nước chậm (Solomons 11e, §16.8A).",
+      note: en ? "Cần ít nhất một H ở carbon α (cạnh C=O) để tạo được enamine." : "pH tối ưu khoảng 4–5: acid quá mạnh sẽ proton hoá hết amine (mất tính nucleophile), acid quá yếu thì bước tách nước chậm.",
       scene: scene(520, 220,
         carbonyl("k", 150, 150, leftLab, "R′"),
         at("N", 250, 150, "N", { lp: [180] }), at("Na", 272, 120, en ? "R″" : "H", { al: "l" }), at("Nb", 272, 180, "R″", { al: "l" }), at("Nh", 300, 150, "H"),
@@ -174,7 +174,7 @@ function amineMech(kind: "imine" | "enamine"): Mechanism {
     },
     {
       title: "Chuyển proton từ N sang O",
-      note: "Solomons mô tả đây là chuyển proton giữa các phân tử (intermolecular): proton được \"chuyền\" qua dung môi, không nhảy trực tiếp từ N sang O.",
+      note: "Đây là chuyển proton giữa các phân tử (intermolecular): proton được \"chuyền\" qua dung môi, không nhảy trực tiếp từ N sang O.",
       scene: scene(560, 270,
         tetra("t", 170, 120, { label: "O", o: { charge: "-", ca: 145, cd: 17, lp: [10, 100, 190] } }, leftLab, "R′", { label: "N", o: { charge: "+", ca: 45, cd: 14 } }),
         at("nH", 126, 164, "H"), at("nR", 214, 164, amineSub, { al: "l" }), at("nR2", 170, 208, "R″", { al: "c" }),
@@ -253,7 +253,7 @@ function amineMech(kind: "imine" | "enamine"): Mechanism {
   } else {
     steps.push({
       title: "Nước tách proton ở carbon α, tạo enamine",
-      note: "Ion iminium từ amine bậc II không còn H trên N, nên proton bị tách ở carbon α (Solomons 11e, §16.8D).",
+      note: "Ion iminium từ amine bậc II không còn H trên N, nên proton bị tách ở carbon α.",
       scene: scene(560, 260,
         { atoms: [at("C", 200, 120, "C"), at("N", 200, 164, "N", { charge: "+", ca: 0, cd: 14 }), at("Ca", 156, 96, "C"), at("R2", 238, 98, "R′", { al: "l" }),
             at("Ha", 156, 48, "H"), at("Ra", 112, 96, "R", { al: "r" }), at("Rb", 156, 142, "R", { al: "c" }),
@@ -287,7 +287,7 @@ function amineMech(kind: "imine" | "enamine"): Mechanism {
                 at("Ra", 120, 110, "R", { al: "r" }), at("Rb", 160, 44, "R", { al: "c" }), at("N1", 170, 178, "R″", { al: "r" }), at("N2", 230, 178, "R″", { al: "l" })],
               bonds: [bd("C", "N"), bd("C", "Ca", 2), bd("C", "R2"), bd("Ca", "Ra"), bd("Ca", "Rb"), bd("N", "N1"), bd("N", "N2")] },
             tx(340, 120, "+  H_3O^+", { size: 15 })),
-          note: "Enamine = \"ene\" + \"amine\": N gắn trực tiếp vào carbon của C=C. Phản ứng thuận nghịch; enamine bị thuỷ phân trong H_3O^+ về carbonyl ban đầu (Klein 4e, §19.6–19.7; Smith 3e, §21.12).",
+          note: "Enamine = \"ene\" + \"amine\": N gắn trực tiếp vào carbon của C=C. Phản ứng thuận nghịch; enamine bị thuỷ phân trong H_3O^+ về carbonyl ban đầu.",
         }
       : {
           title: "Sản phẩm: imine (base Schiff)",
@@ -295,7 +295,7 @@ function amineMech(kind: "imine" | "enamine"): Mechanism {
             { atoms: [at("C", 170, 100, "C"), at("N", 170, 144, "N", { lp: [330] }), at("R1", 132, 78, "R", { al: "r" }), at("R2", 208, 78, "R′", { al: "l" }), at("R3", 140, 168, "R″", { al: "r" })],
               bonds: [bd("C", "N", 2), bd("C", "R1"), bd("C", "R2"), bd("N", "R3")] },
             tx(320, 120, "+  H_3O^+", { size: 15 })),
-          note: "Imine tồn tại dạng đồng phân (E) và (Z). Với NH_2OH thu được oxime, với H_2NNH_2 thu được hydrazone, cơ chế tương tự (Solomons 11e, §16.8A–B).",
+          note: "Imine tồn tại dạng đồng phân (E) và (Z). Với NH_2OH thu được oxime, với H_2NNH_2 thu được hydrazone, cơ chế tương tự.",
         },
   };
 }

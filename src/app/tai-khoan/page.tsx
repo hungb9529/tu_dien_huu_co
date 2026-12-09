@@ -14,7 +14,7 @@ export default async function Page() {
       <h1>Xin chào, {s.user.name ?? s.user.email}</h1>
       <p className="muted">{s.user.email} · Vai trò: {s.user.role === "ADMIN" ? "Quản trị viên" : "Người học"}</p>
       <h2 className="mt">Lịch sử làm bài</h2>
-      {attempts.length === 0 ? <p className="muted">Chưa có lượt làm bài nào. <Link href="/luyen-tap">Bắt đầu luyện tập</Link></p> : (
+      {attempts.length === 0 ? <p className="muted">Chưa có lượt làm bài nào. <Link href="/huu-co-2">Vào Hữu cơ 2</Link></p> : (
         <table className="tbl">
           <thead><tr><th>Thời gian</th><th>Chương</th><th>Điểm</th></tr></thead>
           <tbody>{attempts.map((a) => (

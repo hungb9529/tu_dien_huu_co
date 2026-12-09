@@ -1,4 +1,4 @@
-# Từ điển Hoá Hữu cơ (Hữu cơ 2)
+# Hóa học hữu cơ (website)
 
 Website giáo dục về phản ứng, cơ chế và tác nhân Hoá Hữu cơ cho sinh viên sư phạm KHTN và học sinh chuyên Hoá. Trình tự chương theo Solomons 11e (Hữu cơ 2 bắt đầu từ chương 16), đối chiếu Klein 4e, Smith 3e, Clayden 2e.
 

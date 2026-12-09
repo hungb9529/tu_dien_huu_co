@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { createHash } from "crypto";
 import { chapter16, entries16 } from "../src/data/ch16/entries";
 import { questions16 } from "../src/data/ch16/questions";
 
@@ -6,13 +7,21 @@ const prisma = new PrismaClient();
 
 async function main() {
   const force = process.argv.includes("--force");
+  const hash = createHash("sha256").update(JSON.stringify({ chapter16, entries16, questions16 })).digest("hex");
   const existing = await prisma.chapter.findUnique({ where: { slug: chapter16.slug } });
-  if (existing && !force) {
-    console.log("Chương đã có trong CSDL, bỏ qua (dùng --force để ghi đè).");
+  if (existing && existing.contentHash === hash && !force) {
+    console.log("Nội dung chương không đổi, bỏ qua.");
     return;
   }
-  if (existing) await prisma.chapter.delete({ where: { id: existing.id } });
-  const ch = await prisma.chapter.create({ data: chapter16 });
+  let ch;
+  if (existing) {
+    // Cập nhật tại chỗ để giữ lịch sử làm bài (QuizAttempt) của người dùng
+    await prisma.question.deleteMany({ where: { chapterId: existing.id } });
+    await prisma.entry.deleteMany({ where: { chapterId: existing.id } });
+    ch = await prisma.chapter.update({ where: { id: existing.id }, data: { ...chapter16, contentHash: hash } });
+  } else {
+    ch = await prisma.chapter.create({ data: { ...chapter16, contentHash: hash } });
+  }
   const ids = new Map<string, string>();
   for (const [i, e] of entries16.entries()) {
     const row = await prisma.entry.create({

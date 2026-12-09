@@ -78,7 +78,6 @@ export default function MechanismPlayer({ mech }: { mech: Mechanism }) {
     <div className="mech">
       <div className="mech-head">
         <div>
-          <div className="mech-kicker">Cơ chế phản ứng</div>
           <h3 className="mech-title">{mech.title}</h3>
           {mech.conditions && <div className="mech-cond"><Rich t={mech.conditions} /></div>}
         </div>

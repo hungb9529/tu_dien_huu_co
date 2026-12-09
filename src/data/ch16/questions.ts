@@ -89,7 +89,7 @@ export const questions16: QuestionSeed[] = [
       "ở pH cao hơn amine bị khử",
     ],
     answer: 0,
-    explanation: "Acid quá mạnh chuyển R″NH_2 thành R″NH_3^+ (mất tính nucleophile); acid quá yếu thì nhóm –OH của aminoalcohol khó được proton hoá thành nhóm rời H_2O (Solomons 11e, §16.8A).",
+    explanation: "Acid quá mạnh chuyển R″NH_2 thành R″NH_3^+ (mất tính nucleophile); acid quá yếu thì nhóm –OH của aminoalcohol khó được proton hoá thành nhóm rời H_2O.",
   },
   {
     level: "THONG_HIEU", entry: "khu-bang-hydride",
@@ -127,7 +127,7 @@ export const questions16: QuestionSeed[] = [
       "Cyclohexene + Ph_3P=O",
     ],
     answer: 0,
-    explanation: "C=C hình thành tại vị trí C=O. Dùng ylide đơn giản Ph_3P=CH_2 (từ CH_3Br, bậc I) thuận lợi hơn ylide từ halide bậc II (Solomons 11e, §16.10A).",
+    explanation: "C=C hình thành tại vị trí C=O. Dùng ylide đơn giản Ph_3P=CH_2 (từ CH_3Br, bậc I) thuận lợi hơn ylide từ halide bậc II.",
   },
   // ---------- VẬN DỤNG (4) ----------
   {

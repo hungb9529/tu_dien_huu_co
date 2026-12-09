@@ -9,16 +9,11 @@ export default async function Header() {
       <div className="container header-inner">
         <Link href="/" className="brand">
           <span className="brand-mark">C=O</span>
-          <span>
-            <span className="brand-name">Từ điển Hoá Hữu cơ</span>
-            <span className="brand-sub">Phản ứng · Cơ chế · Tác nhân</span>
-          </span>
+          <span className="brand-name">Hóa học hữu cơ</span>
         </Link>
         <nav className="main-nav">
           <Link href="/huu-co-1">Hữu cơ 1</Link>
           <Link href="/huu-co-2">Hữu cơ 2</Link>
-          <Link href="/tac-nhan">Tác nhân</Link>
-          <Link href="/luyen-tap">Luyện tập</Link>
           {s?.user.role === "ADMIN" && <Link href="/quan-tri" className="nav-admin">Quản trị</Link>}
         </nav>
         <UserMenu user={s?.user ?? null} />
