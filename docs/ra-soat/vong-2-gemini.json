@@ -1,0 +1,11 @@
+{
+  "issues": [
+    {
+      "location": "Cơ chế Khử ester thành aldehyde bằng DIBAL-H (mechDIBAL.png), giai đoạn 2",
+      "severity": "trung bình",
+      "problem": "Trong sơ đồ cơ chế mechDIBAL.png ở Giai đoạn 2, nguyên tử oxygen carbonyl mang điện tích dương (O⁺) chỉ được vẽ 1 chấm electron tự do (trông như dạng gốc tự do) thay vì 1 cặp electron tự do (2 chấm). Nguyên tử oxygen có 6 electron hoá trị, khi tạo 3 liên kết (2 liên kết C=O và 1 liên kết phối trí O–Al) và mang điện tích +1 thì còn lại đúng 1 cặp electron không liên kết.",
+      "fix": "Sửa lại hình vẽ Giai đoạn 2 trong mechDIBAL.png: thêm 1 chấm electron để nguyên tử O⁺ có đủ 1 cặp electron tự do (2 chấm)."
+    }
+  ],
+  "overall": "Nội dung bài học bám rất sát giáo trình Solomons 11e (Chương 16) và đối chiếu chuẩn xác với Klein 4e, Smith 3e, Clayden 2e. Kiến thức hoá học chính xác, danh pháp IUPAC tiếng Anh chuẩn, các phản ứng và điều kiện được trình bày rõ ràng. Bộ 20 câu hỏi trắc nghiệm có đáp án, lời giải đúng đắn và phân loại mức độ hợp lí. Hệ thống sơ đồ cơ chế trực quan, chiều mũi tên cong và điện tích hình thức chuẩn xác; chỉ cần điều chỉnh 1 lỗi nhỏ về hiển thị cặp electron tự do ở giai đoạn 2 hình mechDIBAL.png."
+}

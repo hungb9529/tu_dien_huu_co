@@ -162,7 +162,7 @@ export const mechWittig: Mechanism = {
       at("a1", 112, 88, "R", { al: "r" }), at("a2", 112, 132, "R′", { al: "r" }), at("b1", 234, 88, "R″", { al: "l" }), at("b2", 234, 132, "R″", { al: "l" }),
       bd("C1", "C2", 2), bd("C1", "a1"), bd("C1", "a2"), bd("C2", "b1"), bd("C2", "b2"),
       tx(340, 115, "+  Ph_3P=O", { size: 15 })),
-    note: "C=O được thay bằng C=C đúng tại vị trí nhóm carbonyl ban đầu. Cách lập kế hoạch: tách C=C của sản phẩm thành phần carbonyl và phần ylide; ylide nên đi từ alkyl halide bậc I hoặc II vì bước tạo muối phosphonium là S_N2 (Solomons 11e, §16.10A; Klein 4e, §19.10; Clayden 2e, ch. 11 và 27).",
+    note: "C=O được thay bằng C=C đúng tại vị trí nhóm carbonyl ban đầu. Hai nhóm R″ trên ylide có thể giống hoặc khác nhau, kể cả là H (ví dụ Ph_3P=CH_2 cho nhóm =CH_2). Cách lập kế hoạch: tách C=C của sản phẩm thành phần carbonyl và phần ylide; ylide nên đi từ alkyl halide bậc I hoặc II vì bước tạo muối phosphonium là S_N2 (Solomons 11e, §16.10A; Klein 4e, §19.10; Clayden 2e, ch. 11 và 27).",
   },
 };
 
@@ -262,8 +262,9 @@ export const mechDIBAL: Mechanism = {
     },
     {
       title: "Chuyển hydride từ Al sang carbon carbonyl",
+      note: "Điện tích hình thức trong phức: O mang ⊕ vì tạo ba liên kết (hai với C, một với Al) và còn một cặp electron tự do; Al mang ⊖ vì có bốn liên kết. Sau hai mũi tên, Al mất liên kết Al–H nên còn ba liên kết (O và hai nhóm i-Bu), trung hoà; O còn hai liên kết (C–O, O–Al) và hai cặp electron tự do, cũng trung hoà.",
       scene: scene(560, 220,
-        { atoms: [at("C", 140, 150, "C"), at("O", 140, 106, "O", { charge: "+", ca: 140, cd: 15, lp: [210] }), at("R1", 102, 172, "R", { al: "r" }), at("R2", 178, 172, "OR′", { al: "l" }),
+        { atoms: [at("C", 140, 150, "C"), at("O", 140, 106, "O", { charge: "+", ca: 100, cd: 15, lp: [165] }), at("R1", 102, 172, "R", { al: "r" }), at("R2", 178, 172, "OR′", { al: "l" }),
             at("Al", 196, 84, "Al", { charge: "-", ca: 90, cd: 15 }), at("H", 196, 128, "H", { color: NEW }), at("i1", 232, 64, "i-Bu", { al: "l" }), at("i2", 232, 104, "i-Bu", { al: "l" })],
           bonds: [bd("C", "O", 2), bd("O", "Al"), bd("Al", "H"), bd("Al", "i1"), bd("Al", "i2"), bd("C", "R1"), bd("C", "R2")] },
       ),

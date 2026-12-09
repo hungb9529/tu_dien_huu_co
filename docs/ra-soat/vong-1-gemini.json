@@ -1,0 +1,35 @@
+{
+  "issues": [
+    {
+      "location": "[CƠ CHẾ] Khử ester thành aldehyde bằng DIBAL-H, Giai đoạn 2",
+      "severity": "trung bình",
+      "problem": "Hình minh họa Giai đoạn 2 hiển thị sai điện tích: nguyên tử O của liên kết C=O đang mang điện tích dương (+) mặc dù điện tích âm pi đã chuyển về nó (hoặc chưa chuyển), đồng thời mũi tên số 2 vẽ từ liên kết pi C=O đi lên oxy nhưng oxy lại đã có dấu (+) gây mâu thuẫn về điện tích hình thức.",
+      "fix": "Sửa lại hình vẽ Giai đoạn 2: khi electron pi chuyển lên oxy, oxy trung hòa điện tích hoặc chuyển dấu (+) thành (-) nếu xét theo dạng cộng hưởng, và làm rõ mũi tên tấn công."
+    },
+    {
+      "location": "[CƠ CHẾ] Cộng hợp chất Grignard vào aldehyde/ketone, Giai đoạn 1",
+      "severity": "thấp",
+      "problem": "Ký hiệu δ+ và δ- trên liên kết C–Mg được đặt lơ lửng, tuy nhiên bản chất liên kết C–Mg phân cực mạnh về phía C (C mang điện tích âm một phần lớn, Mg mang dương), cần viết đúng vị trí nguyên tử.",
+      "fix": "Đặt ký hiệu δ- gần nguyên tử C và δ+ gần nguyên tử Mg (hoặc phần BrMg)."
+    },
+    {
+      "location": "[CƠ CHẾ] Tạo imine, Giai đoạn 4",
+      "severity": "thấp",
+      "problem": "Mũi tên số 1 xuất phát từ cặp electron tự do của N, nhưng trong hình vẽ của giai đoạn này, cặp electron tự do trên N chưa được vẽ tường minh.",
+      "fix": "Bổ sung cặp electron tự do trên nguyên tử N ở hình vẽ Giai đoạn 4."
+    },
+    {
+      "location": "[CƠ CHẾ] Tạo enamine, Giai đoạn 4",
+      "severity": "thấp",
+      "problem": "Tương tự cơ chế tạo imine, cặp electron tự do trên N ở giai đoạn hình thành liên kết pi C=N^+ chưa được thể hiện rõ trên hình.",
+      "fix": "Bổ sung cặp electron tự do trên N trước khi vẽ mũi tên tạo liên kết pi."
+    },
+    {
+      "location": "MỤC phan-ung-wittig, Ví dụ cấu trúc sản phẩm",
+      "severity": "thấp",
+      "problem": "Phần kết quả của cơ chế Wittig vẽ tổng quát sản phẩm alkene có tới 4 nhóm R gắn vào C=C, làm người học dễ hiểu nhầm là luôn tạo alkene tetra-substituted.",
+      "fix": "Điều chỉnh hình ảnh kết quả phản ứng Wittig tổng quát sao cho các nhóm thế rõ ràng hơn (ví dụ dùng R^1, R^2 thay vì lặp lại R'' ở cả 4 vị trí)."
+    }
+  ],
+  "overall": "Tài liệu bám sát giáo trình Solomons 11e, cấu trúc logic, phân loại câu hỏi hợp lý và giải thích chi tiết rất tốt cho đối tượng học sinh chuyên Hóa và sinh viên sư phạm. Tuy nhiên, một số hình vẽ cơ chế (đặc biệt là điện tích hình thức trên oxy/nitơ ở các chất trung gian và sự thiếu sót của cặp electron tự do) cần được chuẩn hóa lại để hoàn toàn chính xác theo chuẩn IUPAC và sách giáo khoa quốc tế."
+}
