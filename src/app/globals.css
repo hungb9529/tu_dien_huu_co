@@ -357,3 +357,32 @@ a.tile:hover { background: color-mix(in srgb, var(--tc) 8%, #fff); transform: tr
 .q-bad-head .mark { width: 22px; height: 22px; font-size: .85rem; }
 @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 .lead-fig { border-bottom: 1px dashed var(--line); margin-bottom: 14px; padding-bottom: 4px; font-size: 1.08rem; font-weight: 500; }
+
+/* ===== v3: nhánh Aldehyde / Ketone ===== */
+.branch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; }
+.branch-tile { --tc: var(--navy); display: flex; align-items: center; justify-content: center; min-height: 220px; border-radius: 26px; background: var(--tc); color: #fff; text-decoration: none; box-shadow: 0 18px 40px color-mix(in srgb, var(--tc) 35%, transparent); transition: .2s; }
+.branch-tile:hover { transform: translateY(-5px); }
+.branch-name { font-size: 2.6rem; font-weight: 800; letter-spacing: .01em; }
+.branch-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.branch-switch { display: flex; gap: 8px; background: rgba(255,255,255,.15); padding: 5px; border-radius: 999px; }
+.branch-switch a { color: #fff; text-decoration: none; font-weight: 700; padding: 8px 20px; border-radius: 999px; }
+.branch-switch a.on { background: #fff; color: var(--navy); }
+.tabs.sub .tab-bar { gap: 8px; margin-bottom: 16px; }
+.tabs.sub .tab { font-size: 1rem; padding: 8px 18px; }
+.panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 22px 26px; }
+.rxn-list { display: flex; flex-direction: column; gap: 18px; }
+.rxn-legend { display: flex; align-items: center; gap: 6px; margin: 0 0 2px; color: #475569; font-size: .95rem; }
+.rxn-card { background: #fff; border: 1px solid #e5e7eb; border-left: 8px solid var(--tc); border-radius: 18px; padding: 18px 24px; }
+.rxn-card.open { box-shadow: 0 10px 30px rgba(15,23,42,.08); }
+.rxn-name { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; font-size: 1.3rem; color: var(--tc); }
+.rxn-no { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--tc); color: #fff; font-size: .95rem; flex: none; }
+.rxn-eq { display: flex; justify-content: center; overflow-x: auto; }
+.rxn-note { margin: 6px 0 0; color: #334155; text-align: center; }
+.rxn-mech { margin-top: 16px; border-top: 2px dashed color-mix(in srgb, var(--tc) 30%, #fff); padding-top: 16px; }
+.mech-badge { cursor: pointer; }
+.mech-badge circle { fill: #f59e0b; stroke: #fff; stroke-width: 2; transition: .15s; }
+.mech-badge path { stroke: #fff; }
+.mech-badge:hover circle, .mech-badge:focus circle { fill: #d97706; }
+.mech-badge.on circle { fill: #dc2626; }
+.mech-badge:not(.static):not(.on) circle { animation: badgePulse 2s ease-in-out infinite; }
+@keyframes badgePulse { 0%, 100% { stroke-width: 2; } 50% { stroke-width: 5; stroke: #fde68a; } }
