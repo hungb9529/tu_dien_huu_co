@@ -339,3 +339,4 @@ a.tile:hover { background: color-mix(in srgb, var(--tc) 8%, #fff); transform: tr
 .qcard { padding: 22px 24px; }
 .q-stem { font-size: 1.2rem; }
 .opt { font-size: 1.05rem; padding: 12px 14px; }
+.footer-inner a { color: #dbe7ff; }

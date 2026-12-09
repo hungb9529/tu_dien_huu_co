@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main>{children}</main>
           <footer className="site-footer">
-            <div className="container footer-inner">Hóa học hữu cơ</div>
+            <div className="container footer-inner">Hóa học hữu cơ · <a href="/chinh-sach">Quyền riêng tư</a></div>
           </footer>
         </Providers>
       </body>
