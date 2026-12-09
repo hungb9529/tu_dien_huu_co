@@ -23,7 +23,7 @@ npm run dev
 ```
 
 ## Triển khai miễn phí (Vercel + Neon)
-1. Tạo cơ sở dữ liệu Postgres miễn phí trên [Neon](https://neon.tech) (hoặc Vercel → Storage → Postgres). Lấy chuỗi kết nối *pooled* cho `DATABASE_URL` và *direct* cho `DIRECT_URL`.
+1. Trong project Vercel: Storage → Create Database → Neon. Vercel tự thêm `DATABASE_URL` (pooled) và `DATABASE_URL_UNPOOLED` (direct) mà Prisma dùng.
 2. Trên [Vercel](https://vercel.com/new) chọn *Import* repository này.
 3. Thêm biến môi trường như `.env.example` (không bật `DEV_LOGIN`).
 4. Deploy. Lệnh build tự chạy `prisma migrate deploy` và nạp nội dung chương 1 nếu CSDL còn trống (không ghi đè nội dung đã sửa trong trang quản trị).
