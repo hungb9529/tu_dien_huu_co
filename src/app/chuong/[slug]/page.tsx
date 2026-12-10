@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getChapter } from "@/lib/queries";
-import { BRANCHES } from "@/data/ch16/branches";
+import { branchesOf } from "@/data/registry";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -12,6 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const c = await getChapter((await params).slug);
   if (!c) notFound();
+  const BRANCHES = branchesOf(c.slug);
   return (
     <>
       <section className="page-band" style={{ background: c.color }}>

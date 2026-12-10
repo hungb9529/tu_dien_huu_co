@@ -3,7 +3,7 @@ import { getChapters } from "@/lib/queries";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Hữu cơ 2" };
 
-const SOON = ["Carboxylic acid và dẫn xuất", "Enol và enolate", "Ngưng tụ và cộng liên hợp", "Amine"];
+const SOON = ["Enol và enolate", "Ngưng tụ và cộng liên hợp", "Amine"];
 
 export default async function Page() {
   const chapters = await getChapters(2);

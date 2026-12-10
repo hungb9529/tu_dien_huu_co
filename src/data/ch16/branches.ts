@@ -1,7 +1,7 @@
 // Bố cục chương Aldehyde – ketone theo hai nhánh: Aldehyde | Ketone.
 // Mỗi nhánh có 4 phần: Đặc điểm cấu tạo, tính chất vật lý, danh pháp | Điều chế | Tính chất hóa học | Luyện tập.
 // Mỗi phản ứng: phương trình tổng quát (eq); nếu có cơ chế thì ký hiệu cơ chế nằm trên mũi tên.
-import type { Mechanism, Scene } from "@/lib/chem/types";
+import type { Branch } from "@/lib/branch";
 import { fig, mol, named, rxn } from "@/lib/chem/fig";
 import { bd, carbonyl, rx, scene } from "@/lib/chem/build";
 import { mechCyanohydrin, mechGrignard, mechNaBH4 } from "./mech-a";
@@ -9,25 +9,7 @@ import { mechAcetal, mechEnamine, mechImine } from "./mech-b";
 import { mechBaeyerVilliger, mechDIBAL, mechWittig, mechWolffKishner } from "./mech-c";
 import { mechHydrate } from "./mech-d";
 
-export interface Rxn {
-  name: string;
-  eq: Scene;
-  note?: string;
-  mech?: Mechanism;
-  /** mũi tên mang ký hiệu cơ chế (mặc định 0) */
-  mechAt?: number;
-}
-export interface Sub { id: string; label: string; body: string }
-export interface Branch {
-  key: "aldehyde" | "ketone";
-  title: string;
-  color: string;
-  intro: Sub[];
-  prep: Rxn[];
-  chem: Rxn[];
-  /** số thứ tự câu hỏi (order) dùng cho phần Luyện tập */
-  quiz: number[];
-}
+export type { Rxn, Sub, Branch } from "@/lib/branch";
 
 const A = (above: string, below?: string) => ({ above, below });
 const EQ = (above: string, below?: string) => ({ above, below, eq: true });

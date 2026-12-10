@@ -8,20 +8,21 @@ import Tabs, { type Tab } from "@/components/Tabs";
 import RxnList from "@/components/RxnList";
 import QuizRunner from "@/components/QuizRunner";
 import { LEVEL_ORDER } from "@/lib/levels";
-import { BRANCHES } from "@/data/ch16/branches";
+import { branchesOf } from "@/data/registry";
 export const dynamic = "force-dynamic";
 
 type P = { params: Promise<{ slug: string; nhanh: string }> };
 
 export async function generateMetadata({ params }: P) {
-  const { nhanh } = await params;
-  const b = BRANCHES.find((x) => x.key === nhanh);
+  const { slug, nhanh } = await params;
+  const b = branchesOf(slug).find((x) => x.key === nhanh);
   return { title: b?.title ?? "Chương" };
 }
 
 export default async function Page({ params }: P) {
   const { slug, nhanh } = await params;
   const [c, s] = await Promise.all([getChapter(slug), auth()]);
+  const BRANCHES = branchesOf(slug);
   const b = BRANCHES.find((x) => x.key === nhanh);
   if (!c || !b) notFound();
   const qs = await prisma.question.findMany({ where: { chapterId: c.id, published: true, order: { in: b.quiz } }, orderBy: { order: "asc" } });

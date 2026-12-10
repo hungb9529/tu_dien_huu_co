@@ -3,7 +3,7 @@ import { useState } from "react";
 import ChemScene from "@/components/chem/ChemScene";
 import MechanismPlayer from "@/components/chem/MechanismPlayer";
 import { Rich } from "@/components/Rich";
-import type { Rxn } from "@/data/ch16/branches";
+import type { Rxn } from "@/lib/branch";
 
 /** Ký hiệu cơ chế: hình tròn có mũi tên cong, đặt trên mũi tên phản ứng */
 function Badge({ x, y, on, onClick }: { x: number; y: number; on: boolean; onClick: () => void }) {

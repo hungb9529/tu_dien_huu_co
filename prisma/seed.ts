@@ -1,16 +1,14 @@
 import { PrismaClient } from "@prisma/client";
 import { createHash } from "crypto";
-import { chapter16, entries16 } from "../src/data/ch16/entries";
-import { questions16 } from "../src/data/ch16/questions";
+import { CHAPTERS } from "../src/data/registry";
 
 const prisma = new PrismaClient();
 
-async function main() {
-  const force = process.argv.includes("--force");
-  const hash = createHash("sha256").update(JSON.stringify({ chapter16, entries16, questions16 })).digest("hex");
-  const existing = await prisma.chapter.findUnique({ where: { slug: chapter16.slug } });
+async function seedChapter({ chapter, entries, questions }: (typeof CHAPTERS)[number], force: boolean) {
+  const hash = createHash("sha256").update(JSON.stringify({ chapter, entries, questions })).digest("hex");
+  const existing = await prisma.chapter.findUnique({ where: { slug: chapter.slug } });
   if (existing && existing.contentHash === hash && !force) {
-    console.log("Nội dung chương không đổi, bỏ qua.");
+    console.log(`${chapter.slug}: không đổi, bỏ qua.`);
     return;
   }
   let ch;
@@ -18,12 +16,12 @@ async function main() {
     // Cập nhật tại chỗ để giữ lịch sử làm bài (QuizAttempt) của người dùng
     await prisma.question.deleteMany({ where: { chapterId: existing.id } });
     await prisma.entry.deleteMany({ where: { chapterId: existing.id } });
-    ch = await prisma.chapter.update({ where: { id: existing.id }, data: { ...chapter16, contentHash: hash } });
+    ch = await prisma.chapter.update({ where: { id: existing.id }, data: { ...chapter, contentHash: hash } });
   } else {
-    ch = await prisma.chapter.create({ data: { ...chapter16, contentHash: hash } });
+    ch = await prisma.chapter.create({ data: { ...chapter, contentHash: hash } });
   }
   const ids = new Map<string, string>();
-  for (const [i, e] of entries16.entries()) {
+  for (const [i, e] of entries.entries()) {
     const row = await prisma.entry.create({
       data: {
         chapterId: ch.id, order: i + 1, slug: e.slug, title: e.title, titleEn: e.titleEn, category: e.category,
@@ -33,11 +31,16 @@ async function main() {
     });
     ids.set(e.slug, row.id);
   }
-  for (const [i, q] of questions16.entries()) {
+  for (const [i, q] of questions.entries()) {
     await prisma.question.create({
       data: { chapterId: ch.id, entryId: q.entry ? ids.get(q.entry) : undefined, order: i + 1, level: q.level, stem: q.stem, options: q.options, answer: q.answer, explanation: q.explanation },
     });
   }
-  console.log(`Đã nạp: ${entries16.length} mục, ${questions16.length} câu hỏi.`);
+  console.log(`${chapter.slug}: đã nạp ${entries.length} mục, ${questions.length} câu hỏi.`);
+}
+
+async function main() {
+  const force = process.argv.includes("--force");
+  for (const c of CHAPTERS) await seedChapter(c, force);
 }
 main().finally(() => prisma.$disconnect());
