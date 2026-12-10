@@ -16,6 +16,8 @@ export interface Branch {
   key: string;
   title: string;
   color: string;
+  /** nhóm chức hiển thị mờ trên ô nhánh, cú pháp chỉ số _2 */
+  formula?: string;
   intro: Sub[];
   prep: Rxn[];
   chem: Rxn[];

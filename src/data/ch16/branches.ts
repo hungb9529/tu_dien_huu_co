@@ -35,6 +35,7 @@ const KET = () => mol("[1*]C([2*])=O");
 const aldehyde: Branch = {
   key: "aldehyde",
   title: "Aldehyde",
+  formula: "–CHO",
   color: "#0f766e",
   quiz: [2, 3, 4, 5, 6, 9, 10, 12, 15, 17],
   intro: [
@@ -176,6 +177,7 @@ ${fig(named(mol("C=O"), "formaldehyde"), named(mol("CC=O"), "acetaldehyde"), nam
 const ketone: Branch = {
   key: "ketone",
   title: "Ketone",
+  formula: ">C=O",
   color: "#b45309",
   quiz: [1, 2, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
   intro: [

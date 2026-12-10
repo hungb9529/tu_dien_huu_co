@@ -25,6 +25,7 @@ ${fig(named(COCL(), "acyl chloride"), named(ANH(), "anhydride"), named(ESTER(), 
 const acid: Branch = {
   key: "carboxylic-acid",
   title: "Carboxylic acid",
+  formula: "–COOH",
   color: "#1d4ed8",
   quiz: [1, 2, 5, 6, 9, 10, 15, 16, 19, 20],
   intro: [
@@ -159,6 +160,7 @@ Tên thông thường: formic (HCOOH), acetic (CH_3COOH), butyric (C_3H_7COOH), 
 const acylChloride: Branch = {
   key: "acyl-chloride",
   title: "Acyl chloride",
+  formula: "–COCl",
   color: "#dc2626",
   quiz: [3, 7, 8, 11, 12, 17],
   intro: [
@@ -234,6 +236,7 @@ ${fig(named(mol("O=C(Cl)c1ccccc1"), "benzoyl chloride"), named(mol("O=C(Cl)C1CCC
 const anhydride: Branch = {
   key: "anhydride",
   title: "Anhydride",
+  formula: "(RCO)_2O",
   color: "#9333ea",
   quiz: [4, 7, 11, 17],
   intro: [
@@ -304,6 +307,7 @@ ${fig(named(mol("O=C1CCC(=O)O1"), "succinic anhydride"), named(mol("O=C1OC(=O)c2
 const ester: Branch = {
   key: "ester",
   title: "Ester",
+  formula: "–COOR′",
   color: "#059669",
   quiz: [4, 6, 9, 13, 14, 18, 19, 20],
   intro: [
@@ -398,6 +402,7 @@ ${fig(named(mol("COC(=O)c1ccc(Cl)cc1"), "methyl 4-chlorobenzoate"), named(mol("C
 const amide: Branch = {
   key: "amide",
   title: "Amide",
+  formula: "–CONH_2",
   color: "#d97706",
   quiz: [3, 8, 12, 14, 18],
   intro: [
@@ -480,6 +485,7 @@ ${fig(named(mol("NC(=O)c1ccccc1"), "benzamide"), named(mol("CN(C)C=O"), "N,N-dim
 const nitrile: Branch = {
   key: "nitrile",
   title: "Nitrile",
+  formula: "–C≡N",
   color: "#0891b2",
   quiz: [5, 10, 13, 16],
   intro: [

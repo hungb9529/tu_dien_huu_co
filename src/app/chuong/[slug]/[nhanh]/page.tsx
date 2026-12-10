@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Deco from "@/components/Deco";
 import { notFound } from "next/navigation";
 import { getChapter } from "@/lib/queries";
 import { prisma } from "@/lib/db";
@@ -50,6 +51,7 @@ export default async function Page({ params }: P) {
   return (
     <>
       <section className="page-band" style={{ background: b.color }}>
+        <Deco />
         <div className="container">
           <Link href={`/chuong/${c.slug}`} className="back">← {c.title.split(":")[0]}</Link>
           <div className="branch-head">

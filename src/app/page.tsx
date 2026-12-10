@@ -1,9 +1,11 @@
 import Link from "next/link";
+import Deco from "@/components/Deco";
 
 export default function Home() {
   return (
     <section className="home">
-      <div className="container">
+      <Deco variant="hero" />
+      <div className="container home-inner">
         <h1 className="home-title">Hóa học hữu cơ</h1>
         <p className="home-lead">Phản ứng và cơ chế, xem từng mũi tên một.</p>
         <div className="part-grid">

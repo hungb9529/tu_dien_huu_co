@@ -27,7 +27,7 @@ export const chapter16 = {
   title: "Aldehyde và ketone: phản ứng cộng nucleophile vào nhóm carbonyl",
   subtitle: "Aldehydes and Ketones: Nucleophilic Addition to the Carbonyl Group",
   sourceRef: "Solomons 11e, chương 16 (tr. 720–770); đối chiếu Klein 4e ch. 19, Smith 3e ch. 20–21, Clayden 2e ch. 6, 9, 11",
-  color: "#1f3a68",
+  color: "#6d28d9",
   intro:
     "Nhóm carbonyl C=O phân cực: carbon mang điện tích dương riêng phần (δ+) nên là trung tâm electrophile, oxygen mang δ− và có hai cặp electron tự do nên là trung tâm base/nucleophile. Phản ứng đặc trưng nhất của aldehyde và ketone là **cộng nucleophile vào liên kết C=O**. Chương này hệ thống: cách gọi tên, tính chất vật lí, điều chế, các phản ứng cộng với nucleophile H, C, O, N, S, phản ứng Wittig, oxi hoá và cách nhận biết.",
 };
